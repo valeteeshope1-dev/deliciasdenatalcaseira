@@ -699,6 +699,28 @@ p,li{text-wrap:pretty}
 }
 @media(hover:hover) and (pointer:fine){.rv:hover{transform:translateY(-4px);opacity:1}}
 @media(prefers-reduced-motion:reduce){.rv,.rv.is-cur{transform:none;opacity:1;transition:none}}
+/* "O que é": texto à esquerda e vídeo/foto à direita (no celular, um embaixo do outro) */
+.about{background:linear-gradient(180deg,#fff,#fff8f5)}
+.about__grid{display:grid;gap:24px}
+.about__txt .eyebrow{margin-bottom:8px}
+.about__txt{text-align:center}
+.about__txt p{font-size:15.5px;line-height:1.6;color:#3d2c2a;margin:0 0 12px}
+.about__list{list-style:none;padding:0;margin:16px auto 0;display:grid;gap:8px;max-width:420px;text-align:left}
+.about__list li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #f3d5d3;border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:600;color:var(--ink);box-shadow:0 4px 14px #780a100d}
+.about__list span{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-size:13px;font-weight:800}
+.about__media{position:relative;margin:0 auto;width:100%;max-width:400px;aspect-ratio:var(--ar,4/5);border-radius:26px;overflow:hidden;background:#ead6d4;isolation:isolate;box-shadow:0 0 0 6px #fff,0 0 0 8px #f1c95b,0 22px 50px #780a1033}
+.about__media picture,.about__media img,.about__media video{display:block;width:100%;height:100%;object-fit:cover}
+.about__media figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:9px 14px;border-radius:12px;background:#ffffffe6;font-size:13px;font-weight:600;color:var(--red-d);text-align:center;box-shadow:0 4px 14px #00000026}
+@media(min-width:900px){
+  .about .wrap{max-width:1120px}
+  .about__grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:64px}
+  .about__txt{text-align:left}
+  .about__txt .h2{text-align:left}
+  .about__txt p{font-size:18px}
+  .about__list{margin-left:0}
+  .about__list li{font-size:16px}
+  .about__media{max-width:420px}
+}
 /* ===== Bandeiras (uma imagem única, assets/img/flags.webp, que baixa depois da foto principal) ===== */
 /* ===== Bandeiras: UMA imagem só (assets/img/flags.webp, 26 KB). Ela baixa depois da foto principal (classe .fl) ===== */
 .flag,.vcard__flag{background-color:#ead6d4}
@@ -894,6 +916,36 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
         <figure class="vcard" aria-hidden="true">
           <picture><source type="image/avif" srcset="assets/img/vitrine/amendoas.avif"><img class="vcard__img" src="assets/img/vitrine/amendoas.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></picture>
           <figcaption class="vcard__body"><span class="vcard__country">Alemanha</span><b class="vcard__title">Amêndoas Caramelizadas</b><span class="vcard__orig">Gebrannte Mandeln<i class="vcard__flag r-de"></i></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5b. O QUE É (texto à esquerda, vídeo curto à direita; no celular o vídeo fica embaixo do texto)
+       VÍDEO: quando chegar, troque a <picture> dentro de .about__media por:
+       <video data-src="assets/video/receitas.mp4" poster="assets/img/clientes/foto-pave-560.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="..."></video>
+       e ajuste --ar no .about__media para a proporção do vídeo (9/16 se for vertical). O script só baixa o vídeo quando a pessoa chega perto e pausa quando sai da tela. -->
+  <section class="about">
+    <div class="wrap">
+      <div class="about__grid">
+        <div class="about__txt">
+          <span class="eyebrow" data-reveal>O QUE É</span>
+          <h2 class="h2 h2--dark" data-reveal>O que é o <b>100&nbsp;Delícias Natalinas pelo Mundo?</b></h2>
+          <p data-reveal>É um livro de receitas com <mark class="mk mk--gold">100 pratos de Natal de 17 países</mark>, todos adaptados para ingredientes que você encontra no supermercado aqui do Brasil.</p>
+          <p data-reveal>Foi pensado para quem quer sair do cardápio de todo ano, sem precisar de experiência na cozinha nem de ingrediente importado.</p>
+          <p data-reveal>Imagine servir um <b>Stollen alemão</b>, um <b>Struffoli italiano</b> e uma <b>pavlova australiana</b> na mesma ceia, e ainda contar a história de cada prato enquanto todo mundo prova.</p>
+          <ul class="about__list" data-reveal>
+            <li><span>✓</span>Chega no seu e-mail logo após a compra</li>
+            <li><span>✓</span>Use no celular, no computador ou impresso</li>
+            <li><span>✓</span>Medidas em xícaras e gramas, passo a passo simples</li>
+          </ul>
+        </div>
+        <figure class="about__media" data-reveal style="--ar:4/5">
+          <picture>
+            <source type="image/avif" srcset="assets/img/clientes/foto-pave-560.avif 560w, assets/img/clientes/foto-pave-900.avif 900w" sizes="(min-width: 900px) 420px, 86vw">
+            <img src="assets/img/clientes/foto-pave-560.webp" srcset="assets/img/clientes/foto-pave-560.webp 560w, assets/img/clientes/foto-pave-900.webp 900w" sizes="(min-width: 900px) 420px, 86vw" width="1122" height="1402" loading="lazy" decoding="async" alt="Cliente montando um pavê de morango com a receita do livro impressa ao lado">
+          </picture>
+          <figcaption>Cliente preparando o Pavê de Morango</figcaption>
         </figure>
       </div>
     </div>
@@ -1400,6 +1452,17 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
         }, 4000);
       }
     }
+
+    /* ===== VÍDEO CURTO (seção "O que é"): só baixa quando a pessoa chega perto; toca sem som e pausa fora da tela ===== */
+    d.querySelectorAll('video[data-src]').forEach(function (v) {
+      new IntersectionObserver(function (entries) {
+        var e = entries[0];
+        if (e.isIntersecting) {
+          if (!v.src) { v.src = v.getAttribute('data-src'); }
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        } else if (v.src) { v.pause(); }
+      }, { rootMargin: '300px 0px' }).observe(v);
+    });
 
     /* ===== VITRINE: baixa as fotos antes de chegar nela (os cards correm de lado e o "lazy" do navegador não os vê) ===== */
     var vit = d.querySelector('.vitrine');

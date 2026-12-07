@@ -721,6 +721,8 @@ p,li{text-wrap:pretty}
   .about__list li{font-size:16px}
   .about__media{max-width:420px}
 }
+.about__media--video{max-width:340px}
+@media(min-width:900px){.about__media--video{max-width:360px}}
 /* ===== Bandeiras (uma imagem única, assets/img/flags.webp, que baixa depois da foto principal) ===== */
 /* ===== Bandeiras: UMA imagem só (assets/img/flags.webp, 26 KB). Ela baixa depois da foto principal (classe .fl) ===== */
 .flag,.vcard__flag{background-color:#ead6d4}
@@ -921,10 +923,8 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
     </div>
   </section>
 
-  <!-- 5b. O QUE É (texto à esquerda, vídeo curto à direita; no celular o vídeo fica embaixo do texto)
-       VÍDEO: quando chegar, troque a <picture> dentro de .about__media por:
-       <video data-src="assets/video/receitas.mp4" poster="assets/img/clientes/foto-pave-560.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="..."></video>
-       e ajuste --ar no .about__media para a proporção do vídeo (9/16 se for vertical). O script só baixa o vídeo quando a pessoa chega perto e pausa quando sai da tela. -->
+  <!-- 5b. O QUE É (texto à esquerda, vídeo curto à direita; no celular o vídeo fica embaixo do texto).
+       Vídeo: assets/video/receitas.mp4 (22 s, sem som, 3 MB). Só baixa quando a pessoa chega perto e pausa quando sai da tela. -->
   <section class="about">
     <div class="wrap">
       <div class="about__grid">
@@ -940,12 +940,8 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
             <li><span>✓</span>Medidas em xícaras e gramas, passo a passo simples</li>
           </ul>
         </div>
-        <figure class="about__media" data-reveal style="--ar:4/5">
-          <picture>
-            <source type="image/avif" srcset="assets/img/clientes/foto-pave-560.avif 560w, assets/img/clientes/foto-pave-900.avif 900w" sizes="(min-width: 900px) 420px, 86vw">
-            <img src="assets/img/clientes/foto-pave-560.webp" srcset="assets/img/clientes/foto-pave-560.webp 560w, assets/img/clientes/foto-pave-900.webp 900w" sizes="(min-width: 900px) 420px, 86vw" width="1122" height="1402" loading="lazy" decoding="async" alt="Cliente montando um pavê de morango com a receita do livro impressa ao lado">
-          </picture>
-          <figcaption>Cliente preparando o Pavê de Morango</figcaption>
+        <figure class="about__media about__media--video" data-reveal style="--ar:9/16">
+          <video data-src="assets/video/receitas.mp4" poster="assets/img/receitas-poster.webp" muted loop playsinline preload="none" disablepictureinpicture width="1080" height="1920" aria-label="Vídeo mostrando o livro 100 Delícias Natalinas pelo Mundo e os bônus por dentro: receitas da França, Itália e Austrália, no papel e no celular"></video>
         </figure>
       </div>
     </div>

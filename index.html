@@ -669,8 +669,8 @@ p,li{text-wrap:pretty}
 .promo{display:table;margin:-6px auto 18px;padding:8px 16px;border-radius:999px;background:#fff;color:var(--red-d);font-weight:700;font-size:14px;box-shadow:0 6px 18px #00000033}
 .promo b{color:var(--red)}
 .promo[hidden],.price__old[hidden]{display:none}
-.price__old{display:block;color:#8a6f6c;font-size:15px;font-weight:600;margin-bottom:2px}
-.price__old s{text-decoration-color:var(--red);text-decoration-thickness:2px}
+.price__old{display:block;color:#8a6f6c;font-size:16px;font-weight:600;margin-bottom:2px}
+.price__old s{color:var(--red);font-size:1.3em;font-weight:800;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px;margin:0 2px}
 @media(min-width:900px){.promo{font-size:18px;padding:10px 22px;margin-bottom:28px}.price__old{font-size:20px}}
 /* Avaliações: carrossel com rolagem nativa (arrasta no dedo), cartão do meio em destaque */
 .reviews{margin-top:26px}
@@ -1327,7 +1327,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
     var OFERTA = {
       horas: 24,
       completo: { promo: '37,90', cheio: '97,00', linkPromo: 'https://pay.cakto.com.br/nu5ok24_1427006', linkCheio: '#' },
-      essencial: { promo: '14,90', cheio: '67,00', linkPromo: 'https://pay.cakto.com.br/nxc3sm7_1426824', linkCheio: '#' }
+      essencial: { promo: '14,90', cheio: '37,90', linkPromo: 'https://pay.cakto.com.br/nxc3sm7_1426824', linkCheio: '#' }
     };
     var num = function (v) { return parseFloat(v.replace(',', '.')); };
     var brl = function (n) { var t = n.toFixed(2).replace('.', ','); return t.slice(-3) === ',00' ? t.slice(0, -3) : t; };

@@ -1323,11 +1323,11 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
        No primeiro acesso a pessoa ganha 24 h no preço promocional. O início fica guardado no aparelho:
        se ela voltar, o tempo continua de onde parou. Quando zera, a página passa a mostrar o preço cheio
        e os botões levam para o checkout do preço cheio.
-       TROCAR: preços cheios (exemplo provisório) e os 4 links de checkout */
+       TROCAR: preços cheios (exemplo provisório) e os links de checkout que ainda estão '#' */
     var OFERTA = {
       horas: 24,
-      completo: { promo: '37,90', cheio: '67,00', linkPromo: '#', linkCheio: '#' },
-      essencial: { promo: '14,90', cheio: '27,90', linkPromo: '#', linkCheio: '#' }
+      completo: { promo: '37,90', cheio: '67,00', linkPromo: 'https://pay.cakto.com.br/nu5ok24_1427006', linkCheio: '#' },
+      essencial: { promo: '14,90', cheio: '27,90', linkPromo: 'https://pay.cakto.com.br/nxc3sm7_1426824', linkCheio: '#' }
     };
     var num = function (v) { return parseFloat(v.replace(',', '.')); };
     var brl = function (n) { var t = n.toFixed(2).replace('.', ','); return t.slice(-3) === ',00' ? t.slice(0, -3) : t; };
@@ -1349,7 +1349,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
         var pr = d.querySelector('[data-price="' + k + '"]'); if (pr) pr.innerHTML = priceHTML(v);
         var old = d.querySelector('[data-old="' + k + '"]');
         if (old) { old.innerHTML = 'De <s>R$ ' + o.cheio + '</s> por'; old.hidden = !on; }
-        d.querySelectorAll('[data-checkout="' + k + '"]').forEach(function (a) { a.href = on ? o.linkPromo : o.linkCheio; });
+        d.querySelectorAll('[data-checkout="' + k + '"]').forEach(function (a) { a.href = on || o.linkCheio === '#' ? o.linkPromo : o.linkCheio; }); /* sem link do preço cheio ainda: usa o promocional para o botão nunca ficar sem destino */
       });
       var c = OFERTA.completo, e = OFERTA.essencial;
       var diff = d.querySelector('[data-diff]');

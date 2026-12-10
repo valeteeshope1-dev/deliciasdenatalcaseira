@@ -746,6 +746,9 @@ p,li{text-wrap:pretty}
 .price--sm .price__rule::before{background:linear-gradient(90deg,transparent,#e8bdb9)}
 .price--sm .price__rule::after{background:linear-gradient(270deg,transparent,#e8bdb9)}
 @media(min-width:900px){.price{padding:24px 20px 18px;margin:22px 0 20px}.price__save{font-size:15px;padding:6px 14px}}
+/* Barra fixa: valor em destaque */
+.sticky-cta__txt small{color:#5a4a48}
+.sticky-cta__txt small em{font-style:normal;font-family:var(--display);font-size:20px;font-weight:700;color:var(--green-d);letter-spacing:-.01em;margin-left:2px;vertical-align:-1px}
 /* ===== Bandeiras (uma imagem única, assets/img/flags.webp, que baixa depois da foto principal) ===== */
 /* ===== Bandeiras: UMA imagem só (assets/img/flags.webp, 26 KB). Ela baixa depois da foto principal (classe .fl) ===== */
 .flag,.vcard__flag{background-color:#ead6d4}
@@ -1318,7 +1321,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
   <!-- BOTÃO FIXO NO CELULAR (aparece ao rolar a página) -->
   <div class="sticky-cta" id="stickyCta">
     <div class="sticky-cta__in">
-      <div class="sticky-cta__txt"><b>100&nbsp;Delícias Natalinas pelo Mundo</b><small data-from>A partir de R$ 14,90</small></div>
+      <div class="sticky-cta__txt"><b>100&nbsp;Delícias Natalinas pelo Mundo</b><small data-from>A partir de <em>R$&nbsp;14,90</em></small></div>
       <a class="btn btn--green" href="#oferta">VER OS KITS</a>
     </div>
   </div>
@@ -1372,7 +1375,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
       var diff = d.querySelector('[data-diff]');
       if (diff) diff.textContent = 'R$ ' + brl(num(on ? c.promo : c.cheio) - num(on ? e.promo : e.cheio)) + ' a mais';
       var from = d.querySelector('[data-from]');
-      if (from) from.textContent = 'A partir de R$ ' + (on ? e.promo : e.cheio);
+      if (from) from.innerHTML = 'A partir de <em>R$&nbsp;' + (on ? e.promo : e.cheio) + '</em>';
       d.querySelectorAll('[data-promo]').forEach(function (el) { el.hidden = !on; });
     };
     /* Preço promocional fixo (é o valor cobrado no checkout): sem contador, porque o preço não muda. */

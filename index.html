@@ -1322,13 +1322,9 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
       : '· acesso imediato no seu e-mail';
     d.querySelectorAll('[data-urg]').forEach(function (el) { el.innerHTML = urg; });
 
-    /* ===== OFERTA DE 24 HORAS POR VISITANTE (vence de verdade) =====
-       No primeiro acesso a pessoa ganha 24 h no preço promocional. O início fica guardado no aparelho:
-       se ela voltar, o tempo continua de onde parou. Quando zera, a página passa a mostrar o preço cheio
-       e os botões levam para o checkout do preço cheio.
-       Preços conferidos no checkout da Cakto em 09/12/2026. TROCAR: os links de checkout que ainda estão '#' */
+    /* ===== PREÇOS E CHECKOUTS (conferidos na Cakto em 09/12/2026) =====
+       promo = valor cobrado no checkout; cheio = valor riscado ("De R$ ..."). */
     var OFERTA = {
-      horas: 24,
       completo: { promo: '37,90', cheio: '97,00', linkPromo: 'https://pay.cakto.com.br/nu5ok24_1427006', linkCheio: '#' },
       essencial: { promo: '14,90', cheio: '37,90', linkPromo: 'https://pay.cakto.com.br/nxc3sm7_1426824', linkCheio: '#' }
     };
@@ -1338,14 +1334,6 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
       var p = v.split(',');
       return '<span class="sr">' + (on ? 'Por ' : '') + 'R$ ' + v + '</span><span aria-hidden="true"><span class="cur">' + (on ? 'Por R$' : 'R$') + '</span>' + p[0] + '<span class="cents">,' + p[1] + '</span></span>';
     };
-    var start = Date.now();
-    try {
-      var saved = parseInt(localStorage.getItem('oferta24'), 10);
-      if (saved && saved <= start) start = saved; else localStorage.setItem('oferta24', String(start));
-    } catch (e) {}
-    var end = start + OFERTA.horas * 36e5;
-    var clocks = d.querySelectorAll('[data-clock]');
-    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     var setOffer = function (on) {
       ['completo', 'essencial'].forEach(function (k) {
         var o = OFERTA[k], v = on ? o.promo : o.cheio;
@@ -1361,24 +1349,9 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
       if (from) from.textContent = 'A partir de R$ ' + (on ? e.promo : e.cheio);
       d.querySelectorAll('[data-promo]').forEach(function (el) { el.hidden = !on; });
     };
-    var promoOn = end > Date.now();
-    setOffer(promoOn);
-    if (promoOn) {
-      d.querySelectorAll('[data-urg]').forEach(function (el) { el.innerHTML = '· ⏳ seu preço promocional acaba em <b data-clock>24:00:00</b>'; });
-      clocks = d.querySelectorAll('[data-clock]');
-      var tick = function () {
-        var left = Math.max(0, end - Date.now()), s = Math.floor(left / 1000);
-        var txt = pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
-        clocks.forEach(function (el) { el.textContent = txt; });
-        if (!left) {
-          clearInterval(timer);
-          setOffer(false);
-          d.querySelectorAll('[data-urg]').forEach(function (el) { el.innerHTML = urg; });
-        }
-      };
-      var timer = setInterval(tick, 1000);
-      tick();
-    }
+    /* Preço promocional fixo (é o valor cobrado no checkout): sem contador, porque o preço não muda. */
+    setOffer(true);
+    d.querySelectorAll('[data-promo]').forEach(function (el) { el.hidden = true; });
 
     /* ===== BANDEIRAS E FONTE DO TÍTULO: só baixam depois da foto principal (não disputam internet com ela) ===== */
     var hero = d.querySelector('.hero__mockup');

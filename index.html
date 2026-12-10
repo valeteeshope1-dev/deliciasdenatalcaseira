@@ -759,6 +759,11 @@ p,li{text-wrap:pretty}
 /* Barra fixa: valor em destaque */
 .sticky-cta__txt small{color:#5a4a48}
 .sticky-cta__txt small em{font-style:normal;font-family:var(--display);font-size:20px;font-weight:700;color:var(--green-d);letter-spacing:-.01em;margin-left:2px;vertical-align:-1px}
+/* Desempenho: seções abaixo da primeira tela só são montadas quando a pessoa chega perto (não muda o visual).
+   A altura de reserva é a altura real do conteúdo de cada seção (sem o espaçamento interno), para a barra de rolagem não pular. */
+.pain,.secret,.showcase,.about,.inside,.clientes,.steps,.bonus-sec,.offer,.guarantee,.forwho,.faq,.final,.foot{content-visibility:auto}
+.pain{contain-intrinsic-block-size:auto 792px}.secret{contain-intrinsic-block-size:auto 255px}.showcase{contain-intrinsic-block-size:auto 478px}.about{contain-intrinsic-block-size:auto 1223px}.inside{contain-intrinsic-block-size:auto 1475px}.clientes{contain-intrinsic-block-size:auto 830px}.steps{contain-intrinsic-block-size:auto 568px}.bonus-sec{contain-intrinsic-block-size:auto 779px}.offer{contain-intrinsic-block-size:auto 2260px}.guarantee{contain-intrinsic-block-size:auto 379px}.forwho{contain-intrinsic-block-size:auto 529px}.faq{contain-intrinsic-block-size:auto 601px}.final{contain-intrinsic-block-size:auto 218px}.foot{contain-intrinsic-block-size:auto 89px}
+@media(min-width:900px){.pain{contain-intrinsic-block-size:auto 952px}.secret{contain-intrinsic-block-size:auto 355px}.showcase{contain-intrinsic-block-size:auto 582px}.about{contain-intrinsic-block-size:auto 674px}.inside{contain-intrinsic-block-size:auto 1289px}.clientes{contain-intrinsic-block-size:auto 778px}.steps{contain-intrinsic-block-size:auto 603px}.bonus-sec{contain-intrinsic-block-size:auto 686px}.offer{contain-intrinsic-block-size:auto 3039px}.guarantee{contain-intrinsic-block-size:auto 558px}.forwho{contain-intrinsic-block-size:auto 434px}.faq{contain-intrinsic-block-size:auto 800px}.final{contain-intrinsic-block-size:auto 363px}.foot{contain-intrinsic-block-size:auto 82px}}
 /* ===== Bandeiras (uma imagem única, assets/img/flags.webp, que baixa depois da foto principal) ===== */
 /* ===== Bandeiras: UMA imagem só (assets/img/flags.webp, 26 KB). Ela baixa depois da foto principal (classe .fl) ===== */
 .flag,.vcard__flag{background-color:#ead6d4}
@@ -978,7 +983,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
           </ul>
         </div>
         <figure class="about__media about__media--video" data-reveal style="--ar:9/16">
-          <video data-src="assets/video/receitas.mp4" poster="assets/img/receitas-poster.webp" muted loop playsinline preload="none" disablepictureinpicture width="1080" height="1920" aria-label="Vídeo mostrando o livro 100 Delícias Natalinas pelo Mundo e os bônus por dentro: receitas da França, Itália e Austrália, no papel e no celular"></video>
+          <video data-src="assets/video/receitas.mp4" data-poster="assets/img/receitas-poster.webp" muted loop playsinline preload="none" disablepictureinpicture width="1080" height="1920" aria-label="Vídeo mostrando o livro 100 Delícias Natalinas pelo Mundo e os bônus por dentro: receitas da França, Itália e Austrália, no papel e no celular"></video>
         </figure>
       </div>
     </div>
@@ -1471,11 +1476,19 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
       ['pointerenter', 'pointerdown', 'focusin', 'touchstart'].forEach(function (ev) { track.addEventListener(ev, function () { hold = true; }, { passive: true }); });
       ['pointerleave', 'focusout'].forEach(function (ev) { track.addEventListener(ev, function () { hold = false; }); });
       track.addEventListener('touchend', function () { setTimeout(function () { hold = false; }, 3000); }, { passive: true });
-      track.scrollLeft = track.scrollWidth;
-      mark();
+      /* Só mede o carrossel quando ele está perto de aparecer: medir na abertura obrigava o navegador
+         a montar a página inteira antes de mostrar a primeira tela */
+      var rvReady = false;
+      var rvIO = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting || rvReady) return;
+        rvReady = true; rvIO.disconnect();
+        track.scrollLeft = track.scrollWidth;
+        mark();
+      }, { rootMargin: '600px 0px' });
+      rvIO.observe(rvBox);
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         setInterval(function () {
-          if (hold || d.hidden || !rvBox.classList.contains('is-live')) return;
+          if (!rvReady || hold || d.hidden || !rvBox.classList.contains('is-live')) return;
           go(cur <= 0 ? cards.length - 1 : cur - 1);
         }, 4000);
       }
@@ -1483,6 +1496,12 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
 
     /* ===== VÍDEO CURTO (seção "O que é"): só baixa quando a pessoa chega perto; toca sem som e pausa fora da tela ===== */
     d.querySelectorAll('video[data-src]').forEach(function (v) {
+      var pio = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) return;
+        pio.disconnect();
+        if (!v.poster) v.poster = v.getAttribute('data-poster');
+      }, { rootMargin: '1500px 0px' });
+      pio.observe(v);
       new IntersectionObserver(function (entries) {
         var e = entries[0];
         if (e.isIntersecting) {

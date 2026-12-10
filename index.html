@@ -17,7 +17,17 @@
   <!-- TROCAR ao publicar: imagem de compartilhamento com o endereço completo do site -->
   <!-- <meta property="og:image" content="https://SEU-DOMINIO.com.br/assets/img/mockup-1280.webp"> -->
 
-  <!-- Coloque aqui o seu Pixel / scripts de rastreio da nova oferta -->
+  <!-- META PIXEL 4732558400397413: o fbq() funciona na hora (os eventos ficam na fila), mas o script do Facebook
+       só é baixado depois que a página terminou de carregar ou no primeiro toque/rolagem, para não atrasar a página. -->
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+  var L=function(){if(L.d)return;L.d=1;t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)};
+  if(b.readyState==='complete')setTimeout(L,1);else f.addEventListener('load',function(){setTimeout(L,1)});
+  ['scroll','pointerdown','keydown','touchstart'].forEach(function(x){f.addEventListener(x,L,{once:true,passive:true})});
+  }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init','4732558400397413');fbq('track','PageView');
+  </script>
 
   <script>if('IntersectionObserver'in window)document.documentElement.classList.add('js')</script>
   <!-- Todo o visual fica aqui dentro (sem arquivo .css separado = a página abre sem esperar outra requisição) -->
@@ -759,6 +769,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
   </style>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=4732558400397413&amp;ev=PageView&amp;noscript=1"></noscript>
   <div class="deco" aria-hidden="true"><span>🎄</span><span>🎅</span><span>❄️</span><span>⛄</span><span>🎁</span><span>⭐</span></div>
 
   <!-- 1. FAIXA DO TOPO (o número de dias é calculado sozinho pelo script) -->
@@ -1381,6 +1392,23 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
     /* Preço promocional fixo (é o valor cobrado no checkout): sem contador, porque o preço não muda. */
     setOffer(true);
     d.querySelectorAll('[data-promo]').forEach(function (el) { el.hidden = true; });
+
+    /* ===== META PIXEL: InitiateCheckout no clique dos botões de compra; ViewContent quando a pessoa chega nos preços ===== */
+    if (window.fbq) {
+      d.querySelectorAll('[data-checkout]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          var k = a.getAttribute('data-checkout');
+          fbq('track', 'InitiateCheckout', { value: num(OFERTA[k].promo), currency: 'BRL', content_name: k === 'completo' ? 'Kit Completo' : 'Kit Essencial', content_type: 'product', num_items: 1 });
+        });
+      });
+      var ofer = d.getElementById('oferta');
+      if (ofer && 'IntersectionObserver' in window) {
+        var vc = new IntersectionObserver(function (en) {
+          if (en[0].isIntersecting) { vc.disconnect(); fbq('track', 'ViewContent', { content_name: '100 Delícias Natalinas pelo Mundo', content_type: 'product', value: num(OFERTA.completo.promo), currency: 'BRL' }); }
+        }, { rootMargin: '0px 0px -40% 0px' });
+        vc.observe(ofer);
+      }
+    }
 
     /* ===== BANDEIRAS E FONTE DO TÍTULO: só baixam depois da foto principal (não disputam internet com ela) ===== */
     var hero = d.querySelector('.hero__mockup');

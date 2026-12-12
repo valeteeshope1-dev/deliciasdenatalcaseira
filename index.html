@@ -764,6 +764,64 @@ p,li{text-wrap:pretty}
 .pain,.secret,.showcase,.about,.inside,.clientes,.steps,.bonus-sec,.offer,.guarantee,.forwho,.faq,.final,.foot{content-visibility:auto}
 .pain{contain-intrinsic-block-size:auto 792px}.secret{contain-intrinsic-block-size:auto 255px}.showcase{contain-intrinsic-block-size:auto 478px}.about{contain-intrinsic-block-size:auto 1223px}.inside{contain-intrinsic-block-size:auto 1475px}.clientes{contain-intrinsic-block-size:auto 830px}.steps{contain-intrinsic-block-size:auto 568px}.bonus-sec{contain-intrinsic-block-size:auto 779px}.offer{contain-intrinsic-block-size:auto 2260px}.guarantee{contain-intrinsic-block-size:auto 379px}.forwho{contain-intrinsic-block-size:auto 529px}.faq{contain-intrinsic-block-size:auto 601px}.final{contain-intrinsic-block-size:auto 218px}.foot{contain-intrinsic-block-size:auto 89px}
 @media(min-width:900px){.pain{contain-intrinsic-block-size:auto 952px}.secret{contain-intrinsic-block-size:auto 355px}.showcase{contain-intrinsic-block-size:auto 582px}.about{contain-intrinsic-block-size:auto 674px}.inside{contain-intrinsic-block-size:auto 1289px}.clientes{contain-intrinsic-block-size:auto 778px}.steps{contain-intrinsic-block-size:auto 603px}.bonus-sec{contain-intrinsic-block-size:auto 686px}.offer{contain-intrinsic-block-size:auto 3039px}.guarantee{contain-intrinsic-block-size:auto 558px}.forwho{contain-intrinsic-block-size:auto 434px}.faq{contain-intrinsic-block-size:auto 800px}.final{contain-intrinsic-block-size:auto 363px}.foot{contain-intrinsic-block-size:auto 82px}}
+
+/* ===== ROLETAS DO FUNIL (upgrade no Kit Essencial e pop-up de saída) ===== */
+.rl{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:#2a0306c4;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
+.rl.open{opacity:1;visibility:visible;transition:opacity .22s ease}
+.rl__box{position:relative;width:100%;max-width:400px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:20px;box-shadow:0 24px 60px #0007;text-align:center;transform:translateY(16px) scale(.96);transition:transform .3s var(--ease-out)}
+.rl.open .rl__box{transform:none}
+.rl__box:focus{outline:none}
+.rl button{font-family:inherit;border:0;cursor:pointer}
+.rl__bar{background:linear-gradient(90deg,var(--red),#e5462b);color:#fff;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.6px;text-transform:uppercase;padding:11px 48px}
+.rl__x{position:absolute;top:2px;right:4px;width:40px;height:40px;background:none;color:#fff;font-size:24px;line-height:1;opacity:.85}
+.rl__in{padding:16px 20px 18px}
+.rl__t{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.15;color:var(--red-d);margin-bottom:6px}
+.rl__p{font-size:14.5px;color:#5a3a3c;line-height:1.4}
+.rl__p b{color:var(--green-d)}
+.rl__wheel{position:relative;width:230px;height:230px;margin:14px auto 6px;border-radius:50%;box-shadow:0 6px 16px #0003}
+.rl__wheel svg{width:100%;height:100%;display:block;transition:transform 4.2s cubic-bezier(.12,.6,.1,1)}
+.rl__pin{position:absolute;left:50%;top:-6px;width:0;height:0;margin-left:-12px;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--red);z-index:2;filter:drop-shadow(0 2px 2px #0005)}
+.rl__hub{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;border:4px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 2px 6px #0003}
+.rl__hint{font-size:13px;color:#7a5a5c;margin-top:4px}
+.rl__hint b{color:var(--green-d)}
+.rl .btn{margin-top:14px;font-size:16px;padding:15px 12px}
+.rl__btn-spin{color:#fff;background:linear-gradient(180deg,#ffa23a,#f0700f);box-shadow:0 5px #b04f05,0 10px 22px #f0700f55}
+.rl__btn-spin:active{box-shadow:0 2px #b04f05,0 4px 10px #f0700f40}
+.rl__no{display:inline-block;margin-top:12px;background:none;color:#8a7375;font-size:12.5px;text-decoration:underline;padding:6px 4px}
+.rl__clock{background:#fde8e8;color:var(--red-d);font-weight:700;font-size:13px;padding:8px 10px}
+.rl__clock b{font-family:var(--display);font-size:15px;font-variant-numeric:tabular-nums;background:var(--red);color:#fff;border-radius:6px;padding:1px 7px;margin-left:4px}
+.rl__party{font-size:40px;line-height:1;margin:4px 0 2px}
+.rl__big{font-family:var(--display);font-weight:700;font-size:44px;line-height:1.05;color:var(--green-d);margin:4px 0}
+.rl__old{font-size:14px;color:#8a7375}
+.rl__save{display:inline-block;margin:8px 0 2px;background:#fde8e8;color:var(--red);border:1px dashed var(--red);border-radius:999px;font-size:13px;font-weight:700;padding:4px 12px}
+.rl__list{list-style:none;text-align:left;font-size:13.5px;line-height:1.4;margin:10px 0 0;padding:10px 12px;background:var(--cream);border-radius:12px}
+.rl__list li{padding:2px 0}
+.rl__warn{margin-top:10px;background:#fff4e6;border:1px solid #f6c45399;border-radius:10px;color:var(--red-d);font-size:12.5px;font-weight:600;padding:8px 10px;line-height:1.35}
+.rl__off{opacity:.55;pointer-events:none;filter:grayscale(1)}
+.rl__off::after{animation:none}
+@media(hover:hover) and (pointer:fine){
+  .rl__btn-spin:hover{box-shadow:0 7px #b04f05,0 16px 30px #f0700f59}
+  .rl__x:hover{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.rl__wheel svg{transition-duration:.8s}.rl__box{transition:none}}
+/* botão de compra sempre visível: se a caixa precisar rolar (celular baixo), ele fica preso no rodapé dela */
+.rl [data-rl-sim]{position:sticky;bottom:10px;z-index:1}
+@media (max-height:760px){
+  .rl__party{display:none}
+  .rl__bar{padding-top:9px;padding-bottom:9px}
+  .rl__clock{padding:6px 10px}
+  .rl__in{padding:12px 16px 12px}
+  .rl__t{font-size:21px}
+  .rl__big{font-size:36px;margin:2px 0}
+  .rl__save{margin-top:6px}
+  .rl__list{font-size:12.5px;line-height:1.3;padding:8px 10px;margin-top:8px}
+  .rl__list li{padding:1px 0}
+  .rl .btn{margin-top:10px;padding:13px 12px}
+  .rl__no{margin-top:4px}
+  .rl__warn{margin-top:8px}
+}
+@media (max-height:640px){.rl__wheel{width:180px;height:180px;margin-top:8px}}
+@media (max-width:380px){.rl__bar{font-size:12px;letter-spacing:.2px;padding-left:38px;padding-right:38px}}
 /* ===== Bandeiras (uma imagem única, assets/img/flags.webp, que baixa depois da foto principal) ===== */
 /* ===== Bandeiras: UMA imagem só (assets/img/flags.webp, 26 KB). Ela baixa depois da foto principal (classe .fl) ===== */
 .flag,.vcard__flag{background-color:#ead6d4}
@@ -1521,6 +1579,239 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
       }, { rootMargin: '1000px 0px' });
       pre.observe(vit);
     }
+  })();
+  </script>
+
+  <!-- ===== ROLETAS DO FUNIL =====
+       1) Clique em "QUERO SÓ O ESSENCIAL": roleta libera o Kit Completo com os 4 bônus por +R$ 12 (upgrade).
+       2) Tentativa de sair da página (mouse saindo pelo topo no computador / botão voltar): roleta com o Kit Essencial mais barato.
+       Honestidade: todas as fatias de cada roleta valem o mesmo presente (ninguém "perde" no giro) e o cronômetro é real:
+       quando zera, a oferta acaba de verdade naquele navegador (fica salva; não volta ao recarregar nem em outra aba). -->
+  <script>
+  (function () {
+    var d = document, w = window;
+
+    /* ===== VALORES E LINKS (TROCAR os links pelos checkouts das ofertas criadas na Cakto) ===== */
+    var FUNIL = {
+      essencial: { preco: '14,90', link: 'https://pay.cakto.com.br/nxc3sm7_1426824' },
+      completo:  { preco: '37,90' },
+      upgrade:   { preco: '26,90', link: 'https://pay.cakto.com.br/n3hor6w' },   /* Kit Completo com desconto (oferta da roleta do Essencial) */
+      saida:     { preco: '9,90',  link: 'https://pay.cakto.com.br/3e7soch' }    /* Kit Essencial com desconto (oferta da roleta de saída) */
+    };
+    var MINUTOS = 5; /* tempo do cronômetro das ofertas da roleta */
+
+    /* No localhost as roletas aparecem mesmo sem link, para testar (o botão de compra só avisa que falta o link),
+       e zeram a cada recarregamento (para manter o estado entre recarregamentos no teste: abrir com ?manter).
+       No site publicado elas só aparecem quando o link da Cakto estiver preenchido, e o estado fica salvo de verdade. */
+    var TESTE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+
+    var num = function (v) { return parseFloat(v.replace(',', '.')); };
+    var brl = function (n) { var t = n.toFixed(2).replace('.', ','); return t.slice(-3) === ',00' ? t.slice(0, -3) : t; };
+    var real = function (l) { return !!l && l.indexOf('TROCAR') !== 0; };
+    var ativo = function (l) { return TESTE || real(l); };
+    /* ls: estado das ofertas (vale para o navegador todo); ss: só esta visita. Se o navegador bloquear, guarda na memória da página */
+    var mem = {};
+    var guarda = function (tipo) {
+      return function (k, v) {
+        try { var s = w[tipo]; if (v === undefined) return s.getItem(k); if (v === null) s.removeItem(k); else s.setItem(k, v); }
+        catch (e) { var id = tipo + k; if (v === undefined) return mem[id] || null; if (v === null) delete mem[id]; else mem[id] = v; }
+      };
+    };
+    var ls = guarda('localStorage'), ss = guarda('sessionStorage');
+    if (TESTE && !/[?&]manter\b/.test(location.search)) { ['rl_up_fim', 'rl_saida', 'rl_saida_fim'].forEach(function (k) { ls(k, null); }); ss('rl_comprou', null); }
+
+    var pixel = function (valor, nome) { if (w.fbq) fbq('track', 'InitiateCheckout', { value: num(valor), currency: 'BRL', content_name: nome, content_type: 'product', num_items: 1 }); };
+    var ir = function (link, valor, nome) {
+      pixel(valor, nome); ss('rl_comprou', '1');
+      if (real(link)) w.location.href = link;
+      else alert('Modo teste: o link da Cakto da oferta de R$ ' + valor + ' ainda não foi colocado no código.');
+    };
+
+    /* ===== DESENHO DA ROLETA (6 fatias intercalando laranja e verde, borda dourada com bolinhas) ===== */
+    var roda = function (rotulos) {
+      var n = rotulos.length, a = 360 / n, r = 100, s = '<svg viewBox="-104 -104 208 208" aria-hidden="true"><circle r="103" fill="#f6c453"/>';
+      for (var i = 0; i < n; i++) {
+        var a0 = (i * a - 90) * Math.PI / 180, a1 = ((i + 1) * a - 90) * Math.PI / 180;
+        s += '<path d="M0 0L' + (r * Math.cos(a0)).toFixed(2) + ' ' + (r * Math.sin(a0)).toFixed(2) + 'A' + r + ' ' + r + ' 0 0 1 ' + (r * Math.cos(a1)).toFixed(2) + ' ' + (r * Math.sin(a1)).toFixed(2) + 'Z" fill="' + (i % 2 ? '#1fa33a' : '#f59a23') + '" stroke="#fff" stroke-width="1.5"/>';
+        s += '<text transform="rotate(' + (i * a + a / 2) + ') translate(0 -66)" fill="#fff" font-family="Fredoka,Arial,sans-serif" font-weight="700" font-size="12.5" text-anchor="middle" dominant-baseline="middle">' + rotulos[i] + '</text>';
+      }
+      for (var k = 0; k < n * 2; k++) { var b = (k * a / 2 - 90) * Math.PI / 180; s += '<circle cx="' + (99 * Math.cos(b)).toFixed(1) + '" cy="' + (99 * Math.sin(b)).toFixed(1) + '" r="2.4" fill="#fff"/>'; }
+      return s + '</svg>';
+    };
+
+    /* ===== CAIXA DO POP-UP ===== */
+    var aberto = null, antes = null;
+    var criar = function (id, barra) {
+      var el = d.createElement('div');
+      el.className = 'rl'; el.id = id;
+      el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', barra);
+      el.innerHTML = '<div class="rl__box" tabindex="-1"><div class="rl__bar">' + barra + '</div><button class="rl__x" type="button" aria-label="Fechar">×</button><div class="rl__body"></div></div>';
+      d.body.appendChild(el);
+      return el;
+    };
+    /* o foco vai para a caixa (sem anel no celular); quem usa teclado segue com Tab para os botões */
+    var focar = function (el) { var box = el.querySelector('.rl__box'); box.scrollTop = 0; box.focus({ preventScroll: true }); };
+    var abrir = function (el) {
+      antes = d.activeElement; aberto = el;
+      getComputedStyle(el).opacity; /* registra o estado fechado antes de abrir, para a entrada animar já na primeira vez */
+      el.classList.add('open'); d.documentElement.style.overflow = 'hidden';
+      focar(el);
+    };
+    var fechar = function (el) {
+      el.classList.remove('open'); aberto = null; d.documentElement.style.overflow = ''; clearInterval(el._t);
+      if (antes && antes.focus) antes.focus({ preventScroll: true });
+    };
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && aberto && aberto._fechar) aberto._fechar(); });
+
+    /* gira a roleta até a fatia "alvo" e chama fim() quando parar (se a pessoa fechar no meio do giro, nada é liberado) */
+    var girar = function (el, alvo, n, fim) {
+      var svg = el.querySelector('.rl__wheel svg'), a = 360 / n;
+      var graus = 360 * 6 + (360 - (alvo * a + a / 2)) + (Math.random() * 16 - 8);
+      el.querySelectorAll('.btn, .rl__no').forEach(function (b) { b.classList.add('rl__off'); b.disabled = true; });
+      requestAnimationFrame(function () { svg.style.transform = 'rotate(' + graus + 'deg)'; });
+      var feito = false, ok = function () { if (feito) return; feito = true; setTimeout(function () { if (aberto === el) fim(); }, 350); };
+      svg.addEventListener('transitionend', ok, { once: true });
+      setTimeout(ok, 4800);
+    };
+
+    /* cronômetro real: o fim fica salvo no navegador; ao zerar, a oferta da roleta acaba de verdade */
+    var relogio = function (el, chave, aoZerar) {
+      clearInterval(el._t);
+      var fimEm = parseInt(ls(chave), 10);
+      if (!fimEm) { fimEm = Date.now() + MINUTOS * 60000; ls(chave, String(fimEm)); }
+      var out = el.querySelector('[data-rl-clock]');
+      var tick = function () {
+        var s = Math.max(0, Math.ceil((fimEm - Date.now()) / 1000));
+        out.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+        if (s === 0) { clearInterval(el._t); aoZerar(); }
+      };
+      tick(); el._t = setInterval(tick, 1000);
+    };
+    var encerrar = function (btn, texto) { btn.classList.add('rl__off'); btn.disabled = true; btn.textContent = texto; };
+
+    /* ==========================================================
+       1) ROLETA DE UPGRADE: clique no "QUERO SÓ O ESSENCIAL"
+       ========================================================== */
+    var up = null;
+    var upFim = function () { return parseInt(ls('rl_up_fim'), 10) || 0; };
+    var resultadoUp = function () {
+      var c = FUNIL.completo, u = FUNIL.upgrade, e = FUNIL.essencial;
+      var mais = brl(num(u.preco) - num(e.preco)), economia = brl(num(c.preco) - num(u.preco));
+      var body = up.querySelector('.rl__body');
+      body.innerHTML = '<div class="rl__clock">⏰ Esta oferta expira em <b data-rl-clock>05:00</b></div><div class="rl__in">' +
+        '<p class="rl__party">🎉</p><p class="rl__t">VOCÊ GANHOU!</p>' +
+        '<p class="rl__p">Por mais <b>R$ ' + mais + '</b> leve o <b>Kit Completo</b> e ganhe os <b>4 bônus</b>.</p>' +
+        '<p class="rl__big">R$&nbsp;' + u.preco + '</p><p class="rl__old">no lugar de <s>R$&nbsp;' + c.preco + '</s></p>' +
+        '<span class="rl__save">Você economiza R$ ' + economia + '</span>' +
+        '<ul class="rl__list"><li>✅ Livro com as 100 receitas de 17 países</li><li>🎁 Bônus 1: Guia de Substituições Inteligentes</li><li>🎁 Bônus 2: Precificação e Vendas no Natal</li><li>🎁 Bônus 3: Cardápios Prontos Internacionais</li><li>🎁 Bônus 4: Embalagens e Apresentação para Vendas</li></ul>' +
+        '<button class="btn btn--green btn--shine" type="button" data-rl-sim>SIM, QUERO O KIT COMPLETO →</button>' +
+        '<button class="rl__no" type="button" data-rl-nao>Não, obrigada. Quero só o Kit Essencial por R$&nbsp;' + e.preco + '</button></div>';
+      var sim = body.querySelector('[data-rl-sim]');
+      sim.onclick = function () { ir(u.link, u.preco, 'Kit Completo (upgrade roleta)'); };
+      body.querySelector('[data-rl-nao]').onclick = function () { ir(e.link, e.preco, 'Kit Essencial'); };
+      relogio(up, 'rl_up_fim', function () { encerrar(sim, 'OFERTA ENCERRADA'); });
+    };
+    var abrirUpgrade = function () {
+      if (!up) {
+        up = criar('rlUpgrade', '🎁 Presente antes do pagamento');
+        up._fechar = function () { fechar(up); };
+        up.querySelector('.rl__x').onclick = up._fechar;
+      }
+      if (upFim()) { resultadoUp(); abrir(up); return; } /* já girou: volta direto para o resultado, sem girar de novo */
+      var mais = brl(num(FUNIL.upgrade.preco) - num(FUNIL.essencial.preco));
+      var rot = []; for (var i = 0; i < 6; i++) rot.push(i % 2 ? '4 BÔNUS' : '+R$ ' + mais);
+      var body = up.querySelector('.rl__body');
+      body.innerHTML = '<div class="rl__in"><p class="rl__t">Gire a roleta e libere seu presente!</p>' +
+        '<p class="rl__p">Você escolheu o <b>Kit Essencial</b>. Antes de pagar, gire e libere o <b>Kit Completo com os 4 bônus</b> por um valor especial.</p>' +
+        '<div class="rl__wheel"><span class="rl__pin"></span>' + roda(rot) + '<span class="rl__hub">🎄</span></div>' +
+        '<p class="rl__hint">Toda fatia é premiada 😉</p>' +
+        '<button class="btn rl__btn-spin" type="button">🎁 GIRAR ROLETA →</button></div>';
+      body.querySelector('.btn').onclick = function () {
+        girar(up, 2 * Math.floor(Math.random() * 3), rot.length, function () { resultadoUp(); focar(up); });
+      };
+      abrir(up);
+    };
+
+    /* intercepta o clique antes do pixel da página (o InitiateCheckout sai quando a pessoa escolhe de verdade) */
+    d.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('[data-checkout="essencial"]');
+      if (!a || !ativo(FUNIL.upgrade.link)) return;
+      var fim = upFim();
+      if (fim && fim <= Date.now()) return; /* oferta da roleta já encerrada: segue direto para o checkout do Essencial */
+      ev.preventDefault(); ev.stopPropagation();
+      abrirUpgrade();
+    }, true);
+    /* clicou num botão de compra da página: a roleta de saída não aparece mais nesta visita */
+    d.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('[data-checkout]')) ss('rl_comprou', '1'); });
+
+    /* ==========================================================
+       2) ROLETA DE SAÍDA: mouse saindo pelo topo (computador) ou botão voltar
+       ========================================================== */
+    var ex = null, viaVoltar = false;
+    var abrirSaida = function () {
+      if (aberto || ls('rl_saida') || ss('rl_comprou') || !ativo(FUNIL.saida.link)) return false;
+      ls('rl_saida', '1'); /* aparece uma vez só neste navegador: "se você sair, volta ao preço normal" é verdade */
+      var e = FUNIL.essencial, s = FUNIL.saida;
+      var rot = []; for (var i = 0; i < 6; i++) rot.push('R$ ' + s.preco);
+      ex = criar('rlSaida', '🎡 Roleta do valor especial');
+      var body = ex.querySelector('.rl__body');
+      var sair = function () { fechar(ex); if (viaVoltar) history.back(); }; /* abriu pelo voltar: fechar completa a saída */
+      ex._fechar = sair;
+      ex.querySelector('.rl__x').onclick = sair;
+      body.innerHTML = '<div class="rl__in"><p class="rl__t">ESPERA! 🎄</p>' +
+        '<p class="rl__p">Antes de sair, gire a roleta e libere <b>um valor especial</b> para o Kit Essencial.</p>' +
+        '<div class="rl__wheel"><span class="rl__pin"></span>' + roda(rot) + '<span class="rl__hub">🎁</span></div>' +
+        '<p class="rl__hint">Toda fatia é premiada. Toque em <b>GIRAR</b> para liberar o valor especial desta página.</p>' +
+        '<button class="btn rl__btn-spin" type="button">🎡 GIRAR ROLETA →</button>' +
+        '<button class="rl__no" type="button">Não quero o valor especial</button></div>';
+      body.querySelector('.rl__no').onclick = sair;
+      body.querySelector('.btn').onclick = function () {
+        girar(ex, Math.floor(Math.random() * 6), rot.length, function () {
+          body.innerHTML = '<div class="rl__clock">⏰ Seu valor especial expira em <b data-rl-clock>05:00</b></div><div class="rl__in">' +
+            '<p class="rl__party">🎉</p><p class="rl__t">Parabéns! A roleta parou em</p>' +
+            '<p class="rl__big">R$&nbsp;' + s.preco + '</p><p class="rl__old">no lugar de <s>R$&nbsp;' + e.preco + '</s></p>' +
+            '<p class="rl__p" style="margin-top:8px">Comprando agora, você garante o <b>Kit Essencial</b>: as 100 receitas de Natal de 17 países, com acesso imediato no seu e-mail.</p>' +
+            '<p class="rl__warn">⚠️ Este valor é exclusivo desta página. Se você sair, volta ao preço normal.</p>' +
+            '<button class="btn btn--green btn--shine" type="button" data-rl-sim>✅ GARANTIR POR R$&nbsp;' + s.preco + ' →</button></div>';
+          var sim = body.querySelector('[data-rl-sim]');
+          sim.onclick = function () { ir(s.link, s.preco, 'Kit Essencial (roleta de saída)'); };
+          relogio(ex, 'rl_saida_fim', function () { encerrar(sim, 'VALOR ESPECIAL ENCERRADO'); });
+          focar(ex);
+        });
+      };
+      abrir(ex);
+      return true;
+    };
+
+    /* marca a entrada original da página: só voltar até ela conta como saída (links internos como #oferta não contam) */
+    try { history.replaceState({ rlBase: 1 }, ''); } catch (e) {}
+
+    /* só arma depois de 6 s na página (quem sai na hora não vê) */
+    setTimeout(function () {
+      /* computador: mouse sai pelo topo da janela (indo para a aba ou para o X) */
+      d.addEventListener('mouseout', function (e) {
+        if (e.relatedTarget || e.clientY > 10) return;
+        if (matchMedia('(hover: hover) and (pointer: fine)').matches) abrirSaida();
+      });
+      /* celular e computador: botão voltar */
+      var usa = (ativo(FUNIL.saida.link) && !ls('rl_saida')) || ativo(FUNIL.upgrade.link);
+      if (!usa || !history.pushState) return;
+      history.pushState({ rl: 1 }, '', location.href);
+      w.addEventListener('popstate', function (ev) {
+        var base = ev.state && ev.state.rlBase;
+        if (up && aberto === up) { fechar(up); if (base) history.pushState({ rl: 1 }, '', location.href); return; } /* voltar com a roleta do Essencial aberta só fecha a roleta */
+        if (!base) return;
+        if (ex && aberto === ex) { fechar(ex); history.back(); return; }
+        viaVoltar = true;
+        if (!abrirSaida()) history.back(); /* sem roleta para mostrar: completa a saída que a pessoa pediu */
+      });
+    }, 6000);
+
+    /* clique fora da caixa fecha */
+    d.addEventListener('click', function (ev) {
+      if (up && ev.target === up && aberto === up) up._fechar();
+      if (ex && ev.target === ex && aberto === ex) ex._fechar();
+    });
   })();
   </script>
 </body>

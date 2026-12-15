@@ -29,6 +29,18 @@
   fbq('init','4732558400397413');fbq('init','2696902680759953');fbq('track','PageView');
   </script>
 
+  <!-- UTMs DO ANÚNCIO: guarda utm_*, fbclid, src e sck da URL de entrada (por 30 dias, vale o último anúncio clicado) e repassa
+       para todo link da Cakto, inclusive os botões das roletas. É isso que faz cada venda aparecer na Cakto com a campanha/criativo de origem. -->
+  <script>
+  (function(w){
+    var K=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','fbclid','src','sck'],S='rn_utm',TTL=2592e6,v={};
+    try{var q=new URLSearchParams(location.search);K.forEach(function(k){var x=q.get(k);if(x)v[k]=x})}catch(e){}
+    try{if(Object.keys(v).length)localStorage.setItem(S,JSON.stringify({t:Date.now(),v:v}));else{var r=JSON.parse(localStorage.getItem(S)||'null');if(r&&r.v&&Date.now()-r.t<TTL)v=r.v}}catch(e){}
+    w.comUtm=function(h){if(!h||h.charAt(0)==='#')return h;try{var u=new URL(h,location.href);K.forEach(function(k){if(v[k]&&!u.searchParams.has(k))u.searchParams.set(k,v[k])});return u.toString()}catch(e){return h}};
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="pay.cakto.com.br"]');if(a)a.href=w.comUtm(a.getAttribute('href'))},true);
+  })(window);
+  </script>
+
   <script>if('IntersectionObserver'in window)document.documentElement.classList.add('js')</script>
   <!-- Todo o visual fica aqui dentro (sem arquivo .css separado = a página abre sem esperar outra requisição) -->
   <style>
@@ -744,6 +756,9 @@ p,li{text-wrap:pretty}
 .price__save{display:inline-flex;align-items:center;gap:6px;margin:6px auto 0;padding:5px 12px;border-radius:99px;background:#e3f4e6;color:var(--green-d);font-size:13px;font-weight:800;letter-spacing:.01em;box-shadow:inset 0 0 0 1px #b9e2c1}
 .price__save::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
 .price__save[hidden]{display:none}
+.price__diff{display:block;margin:10px auto 0;max-width:30ch;color:var(--ink);font-size:13.5px;font-weight:700;line-height:1.35}
+.price__diff b{display:inline-block;padding:1px 7px;border-radius:6px;background:var(--gold);color:var(--red-dd);font-weight:900}
+@media(min-width:900px){.price__diff{font-size:16px}}
 .price__rule{display:flex;align-items:center;gap:10px;margin:12px 6px 8px;color:#c9962b}
 .price__rule::before,.price__rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#d9b45a)}
 .price__rule::after{background:linear-gradient(270deg,transparent,#d9b45a)}
@@ -838,7 +853,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
   <!-- 1. FAIXA DO TOPO (o número de dias é calculado sozinho pelo script) -->
   <div class="topbar">
     <div class="topbar__in">
-      <span data-xmas>🎄 Faltam <b>20</b> dias para o Natal</span>
+      <span data-xmas>🎄 O Natal está chegando</span>
       <span class="topbar__sub" data-urg>· receba agora e prepare a tempo da ceia</span>
     </div>
   </div>
@@ -853,9 +868,9 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
         <span class="proof__txt"><span class="proof__stars" role="img" aria-label="5 estrelas"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span><b>+1.937 avaliações</b></span>
       </div>
 
-      <h1 class="hero__title">Chega de preparar as <b>mesmas receitas</b> todos os anos!</h1>
+      <h1 class="hero__title">Chega de preparar as <b>mesmas receitas</b> todo Natal: surpreenda com <b>100 delícias de 17 países</b></h1>
 
-      <p class="hero__kicker"><mark class="mk mk--gold">Surpreenda sua família</mark> ou descubra como <mark class="mk mk--green">faturar de R$&nbsp;1.500 a R$&nbsp;2.500</mark> neste Natal com <em>100 receitas de 17 países</em>.</p>
+      <p class="hero__kicker">Sirva uma <mark class="mk mk--gold">ceia Natalina inesquecível</mark> para a sua família ou prepare para <mark class="mk mk--green">vender por encomenda</mark> neste Natal, sem precisar de experiência na cozinha.</p>
 
       <p class="hero__lead">Todos os ingredientes encontrados em supermercados brasileiros, preparo simples e sem precisar ter experiência na cozinha.</p>
 
@@ -868,7 +883,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
                srcset="assets/img/mockup-640.webp 640w, assets/img/mockup-960.webp 960w, assets/img/mockup-1280.webp 1280w, assets/img/mockup-1672.webp 1672w"
                sizes="(min-width: 900px) 980px, 75vw"
                width="1672" height="941"
-               alt="100 Delícias Natalinas pelo Mundo: livro de receitas de Natal de 17 países, tablet, celular, bônus e a Camila Soares"
+               alt="100 Delícias Natalinas pelo Mundo: Cardápio Mundial digital com receitas de Natal de 17 países no tablet e no celular, bônus e a Camila Soares"
                fetchpriority="high">
         </picture>
         <i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i>
@@ -1031,7 +1046,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
         <div class="about__txt">
           <span class="eyebrow" data-reveal>O QUE É</span>
           <h2 class="h2 h2--dark" data-reveal>O que é o <b>100&nbsp;Delícias Natalinas pelo Mundo?</b></h2>
-          <p data-reveal>É um livro de receitas com <mark class="mk mk--gold">100 pratos de Natal de 17 países</mark>, todos adaptados para ingredientes que você encontra no supermercado aqui do Brasil.</p>
+          <p data-reveal>É um Passaporte Gastronômico digital (PDF para ler no celular ou imprimir) com <mark class="mk mk--gold">100 pratos de Natal de 17 países</mark>, todos adaptados para ingredientes que você encontra no supermercado aqui do Brasil.</p>
           <p data-reveal>Foi pensado para quem quer sair do cardápio de todo ano, sem precisar de experiência na cozinha nem de ingrediente importado.</p>
           <p data-reveal>Imagine servir um <b>Stollen alemão</b>, um <b>Struffoli italiano</b> e uma <b>pavlova australiana</b> na mesma ceia, e ainda contar a história de cada prato enquanto todo mundo prova.</p>
           <ul class="about__list" data-reveal>
@@ -1041,7 +1056,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
           </ul>
         </div>
         <figure class="about__media about__media--video" data-reveal style="--ar:9/16">
-          <video data-src="assets/video/receitas.mp4" data-poster="assets/img/receitas-poster.webp" muted loop playsinline preload="none" disablepictureinpicture width="1080" height="1920" aria-label="Vídeo mostrando o livro 100 Delícias Natalinas pelo Mundo e os bônus por dentro: receitas da França, Itália e Austrália, no papel e no celular"></video>
+          <video data-src="assets/video/receitas.mp4" data-poster="assets/img/receitas-poster.webp" muted loop playsinline preload="none" disablepictureinpicture width="1080" height="1920" aria-label="Vídeo mostrando o Cardápio Mundial 100 Delícias Natalinas pelo Mundo e os bônus por dentro: receitas da França, Itália e Austrália, no papel e no celular"></video>
         </figure>
       </div>
     </div>
@@ -1051,7 +1066,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
   <section class="inside">
     <div class="wrap">
       <div class="center" data-reveal><span class="eyebrow">O QUE VOCÊ RECEBE</span></div>
-      <h2 class="h2 h2--light" data-reveal>O que tem dentro do livro 100&nbsp;Delícias Natalinas pelo Mundo?</h2>
+      <h2 class="h2 h2--light" data-reveal>O que tem dentro do Cardápio Mundial 100&nbsp;Delícias Natalinas pelo Mundo?</h2>
 
       <div class="inside__duo">
         <div class="dark-card" data-reveal>
@@ -1083,7 +1098,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
           <p>Quando ele é servido e por quê, para você contar na mesa enquanto todo mundo prova.</p>
         </div>
         <div class="dark-card dark-card--wide" data-reveal>
-          <h3>🗺 Os 17 países do livro</h3>
+          <h3>🗺 Os 17 países do seu Passaporte Gastronômico</h3>
           <ul class="passport">
             <li><i class="flag f-de"></i>Alemanha</li>
             <li><i class="flag f-au"></i>Austrália</li>
@@ -1134,7 +1149,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
         <figure class="cli" style="--pos:50% 45%">
           <picture>
             <source type="image/avif" srcset="assets/img/clientes/foto-struffoli-560.avif 560w, assets/img/clientes/foto-struffoli-900.avif 900w" sizes="(min-width: 900px) 230px, 78vw">
-            <img src="assets/img/clientes/foto-struffoli-560.webp" srcset="assets/img/clientes/foto-struffoli-560.webp 560w, assets/img/clientes/foto-struffoli-900.webp 900w" sizes="(min-width: 900px) 230px, 78vw" width="1122" height="1402" loading="lazy" decoding="async" alt="Mãe e filha decorando bolinhas de mel napolitanas com a receita do livro na mesa">
+            <img src="assets/img/clientes/foto-struffoli-560.webp" srcset="assets/img/clientes/foto-struffoli-560.webp 560w, assets/img/clientes/foto-struffoli-900.webp 900w" sizes="(min-width: 900px) 230px, 78vw" width="1122" height="1402" loading="lazy" decoding="async" alt="Mãe e filha decorando bolinhas de mel napolitanas com a receita impressa na mesa">
           </picture>
           <figcaption><b>Struffoli</b><span>Itália</span></figcaption>
         </figure>
@@ -1201,7 +1216,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
       <h2 class="h2 h2--dark" data-reveal>NÃO TEM SEGREDO</h2>
       <p class="steps__sub" data-reveal>Tudo em <b>3 passos simples</b></p>
       <div class="steps__grid">
-        <div class="step" data-reveal><i>1</i><h4>Escolha</h4><p>Abra o livro de receitas no celular e escolha os países e pratos da sua ceia.</p></div>
+        <div class="step" data-reveal><i>1</i><h4>Escolha</h4><p>Abra o Cardápio Mundial no celular e escolha os países e pratos da sua ceia.</p></div>
         <div class="step" data-reveal><i>2</i><h4>Compre</h4><p>Leve a lista ao mercado do bairro. Nada de ingrediente importado.</p></div>
         <div class="step" data-reveal><i>3</i><h4>Surpreenda</h4><p>Siga o passo a passo e sirva o Natal do mundo para a sua família.</p></div>
       </div>
@@ -1215,7 +1230,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
     <div class="wrap">
       <span class="eyebrow" data-reveal>SÓ NO PLANO COMPLETO</span>
       <h2 class="h2 h2--dark" data-reveal>Não fique só nas receitas: leve os bônus para a <b>ceia</b> e para <b>vender</b></h2>
-      <p class="bonus-sec__sub" data-reveal>O livro traz as receitas. Os bônus ajudam a organizar a ceia e a vender no Natal.</p>
+      <p class="bonus-sec__sub" data-reveal>O Cardápio Mundial traz as receitas. Os bônus ajudam a organizar a ceia e a vender no Natal.</p>
 
       <!-- Bônus iguais ao mockup. Revise as descrições conforme o conteúdo real de cada bônus. -->
       <div class="bonus-grid bonus-grid--4">
@@ -1229,7 +1244,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
           <span class="bonus-card__ico" aria-hidden="true">💰</span>
           <small>BÔNUS 2</small>
           <h3>Precificação e Vendas no Natal</h3>
-          <p>Como calcular o custo e definir o preço para vender as receitas no Natal. Sem promessa de ganho.</p>
+          <p>Como calcular o custo, definir o preço e organizar as encomendas de Natal. Quanto você fatura depende dos seus custos e das suas vendas.</p>
         </div>
         <div class="bonus-card" data-reveal>
           <span class="bonus-card__ico" aria-hidden="true">🍽</span>
@@ -1250,7 +1265,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
   <!-- 9. OFERTA -->
   <section class="offer" id="oferta" data-live>
     <div class="wrap">
-      <div class="timer timer--offer offer__days" data-xmas data-reveal>🎄 Faltam <b>20</b> dias para o Natal</div>
+      <div class="timer timer--offer offer__days" data-xmas data-reveal>🎄 O Natal está chegando</div>
       <p class="promo" data-promo hidden>⏳ Seu preço promocional acaba em <b data-clock>24:00:00</b></p>
       <h2 class="h2 h2--light" data-reveal>Escolha o seu kit</h2>
 
@@ -1263,10 +1278,10 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
           <!-- mesma imagem do topo: o navegador reaproveita o arquivo já baixado -->
           <picture>
             <source type="image/avif" srcset="assets/img/mockup-640.avif 640w, assets/img/mockup-960.avif 960w, assets/img/mockup-1280.avif 1280w, assets/img/mockup-1672.avif 1672w" sizes="(min-width: 900px) 980px, 75vw">
-            <img class="plan__img" src="assets/img/mockup-960.webp" srcset="assets/img/mockup-640.webp 640w, assets/img/mockup-960.webp 960w, assets/img/mockup-1280.webp 1280w, assets/img/mockup-1672.webp 1672w" sizes="(min-width: 900px) 980px, 75vw" width="1672" height="941" loading="lazy" decoding="async" alt="Kit Completo 100 Delícias Natalinas pelo Mundo: livro, dispositivos e os 4 bônus">
+            <img class="plan__img" src="assets/img/mockup-960.webp" srcset="assets/img/mockup-640.webp 640w, assets/img/mockup-960.webp 960w, assets/img/mockup-1280.webp 1280w, assets/img/mockup-1672.webp 1672w" sizes="(min-width: 900px) 980px, 75vw" width="1672" height="941" loading="lazy" decoding="async" alt="Kit Completo 100 Delícias Natalinas pelo Mundo: Cardápio Mundial digital e os 4 bônus">
           </picture>
           <ul class="checks">
-            <li><span>✓</span><b>Livro 100&nbsp;Delícias Natalinas pelo Mundo:</b> receitas de Natal de 17 países</li>
+            <li><span>✓</span><b>Cardápio Mundial 100&nbsp;Delícias Natalinas:</b> receitas de Natal de 17 países, em PDF para celular ou impressão</li>
             <li><span>✓</span>Tabela de substituições e medidas</li>
             <li class="bonus">🎁 <b>BÔNUS 1:</b> Guia de Substituições Inteligentes</li>
             <li class="bonus">🎁 <b>BÔNUS 2:</b> Precificação e Vendas no Natal</li>
@@ -1278,6 +1293,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
             <span class="price__old" data-old="completo" hidden></span>
             <strong data-price="completo"><span class="sr">R$ 37,90</span><span aria-hidden="true"><span class="cur">R$</span>37<span class="cents">,90</span></span></strong>
             <span class="price__save" data-save="completo"></span>
+            <span class="price__diff" data-diff-card>Só <b>R$ 23 a mais</b> que o Kit Essencial, com os 4 bônus</span>
             <span class="price__rule" aria-hidden="true"><i>✦</i></span>
             <small>Pagamento único · Pix, cartão ou boleto</small>
           </div>
@@ -1293,10 +1309,10 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
           <!-- MOCKUP DO KIT ESSENCIAL (fundo transparente). Original: _backup-pagina/mockup-essencial-original.png (1254 x 1254) -->
           <picture>
             <source type="image/avif" srcset="assets/img/essencial-480.avif 480w, assets/img/essencial-800.avif 800w, assets/img/essencial-1254.avif 1254w" sizes="(min-width: 900px) 400px, 66vw">
-            <img class="plan__img plan__img--sq" src="assets/img/essencial-800.webp" srcset="assets/img/essencial-480.webp 480w, assets/img/essencial-800.webp 800w, assets/img/essencial-1254.webp 1254w" sizes="(min-width: 900px) 400px, 66vw" width="1254" height="1254" loading="lazy" decoding="async" alt="Kit Essencial 100 Delícias Natalinas pelo Mundo: livro de receitas e tablet com a receita de Rocambole de Natal">
+            <img class="plan__img plan__img--sq" src="assets/img/essencial-800.webp" srcset="assets/img/essencial-480.webp 480w, assets/img/essencial-800.webp 800w, assets/img/essencial-1254.webp 1254w" sizes="(min-width: 900px) 400px, 66vw" width="1254" height="1254" loading="lazy" decoding="async" alt="Kit Essencial 100 Delícias Natalinas pelo Mundo: Cardápio Mundial digital no tablet com a receita de Rocambole de Natal">
           </picture>
           <ul class="checks checks--sm">
-            <li><span>✓</span><b>Livro 100&nbsp;Delícias Natalinas pelo Mundo:</b> receitas de Natal de 17 países</li>
+            <li><span>✓</span><b>Cardápio Mundial 100&nbsp;Delícias Natalinas:</b> receitas de Natal de 17 países, em PDF para celular ou impressão</li>
             <li><span>✓</span>Tabela de substituições e medidas</li>
             <li><span>✓</span>Acesso imediato</li>
             <li class="no"><span>✕</span>Guia de Substituições Inteligentes</li>
@@ -1403,13 +1419,16 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
   (function () {
     var d = document;
 
-    /* ===== DIAS ATÉ O NATAL (contagem real, pela data do aparelho do visitante) ===== */
+    /* ===== DIAS ATÉ O NATAL (contagem real, pela data do aparelho do visitante): conta até a ceia, 24/12 às 23:59.
+       Dias de calendário: em 15/12 mostra "Faltam 9 dias"; no dia 24 mostra "A ceia é hoje"; depois, "Feliz Natal" ===== */
     var now = new Date();
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var days = Math.round((new Date(now.getFullYear(), 11, 25) - today) / 864e5);
-    var xmasText = days > 1 ? '🎄 Faltam <b>' + days + '</b> dias para o Natal'
+    var ceia = new Date(now.getFullYear(), 11, 24, 23, 59, 59);
+    var days = Math.round((new Date(now.getFullYear(), 11, 24) - today) / 864e5);
+    var xmasText = now > ceia ? '🎄 Feliz Natal!'
+      : days > 1 ? '🎄 Faltam <b>' + days + '</b> dias para o Natal'
       : days === 1 ? '🎄 Falta <b>1</b> dia para o Natal'
-      : '🎄 Feliz Natal!';
+      : '🎄 A ceia é <b>hoje</b>: acesso imediato no seu e-mail';
     d.querySelectorAll('[data-xmas]').forEach(function (el) { el.innerHTML = xmasText; });
 
     /* ===== POR QUE COMPRAR HOJE: fins de semana que sobram para testar as receitas antes da ceia (dia 24).
@@ -1442,11 +1461,13 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
         if (old) { old.innerHTML = 'De R$ <s>' + o.cheio + '</s>'; old.hidden = !on; }
         var sv = d.querySelector('[data-save="' + k + '"]');
         if (sv) { sv.textContent = 'Você economiza R$ ' + (num(o.cheio) - num(o.promo)).toFixed(2).replace('.', ','); sv.hidden = !on; }
-        d.querySelectorAll('[data-checkout="' + k + '"]').forEach(function (a) { a.href = on || o.linkCheio === '#' ? o.linkPromo : o.linkCheio; }); /* sem link do preço cheio ainda: usa o promocional para o botão nunca ficar sem destino */
+        d.querySelectorAll('[data-checkout="' + k + '"]').forEach(function (a) { a.href = window.comUtm(on || o.linkCheio === '#' ? o.linkPromo : o.linkCheio); }); /* sem link do preço cheio ainda: usa o promocional para o botão nunca ficar sem destino */
       });
       var c = OFERTA.completo, e = OFERTA.essencial;
       var diff = d.querySelector('[data-diff]');
-      if (diff) diff.textContent = 'R$ ' + brl(num(on ? c.promo : c.cheio) - num(on ? e.promo : e.cheio)) + ' a mais';
+      var dif = 'R$ ' + brl(num(on ? c.promo : c.cheio) - num(on ? e.promo : e.cheio)) + ' a mais';
+      if (diff) diff.textContent = dif;
+      var difCard = d.querySelector('[data-diff-card] b'); if (difCard) difCard.textContent = dif; /* destaque da diferença dentro do Kit Completo */
       var from = d.querySelector('[data-from]');
       if (from) from.innerHTML = 'A partir de <em>R$&nbsp;' + (on ? e.promo : e.cheio) + '</em>';
       d.querySelectorAll('[data-promo]').forEach(function (el) { el.hidden = !on; });
@@ -1618,12 +1639,12 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
       };
     };
     var ls = guarda('localStorage'), ss = guarda('sessionStorage');
-    if (TESTE && !/[?&]manter\b/.test(location.search)) { ['rl_up_fim', 'rl_saida', 'rl_saida_fim'].forEach(function (k) { ls(k, null); }); ss('rl_comprou', null); }
+    if (TESTE && !/[?&]manter\b/.test(location.search)) { ['rl_up_fim', 'rl_saida', 'rl_saida_fim'].forEach(function (k) { ls(k, null); }); ['rl_comprou', 'rl_up_fechou', 'rl_saida_visto'].forEach(function (k) { ss(k, null); }); }
 
     var pixel = function (valor, nome) { if (w.fbq) fbq('track', 'InitiateCheckout', { value: num(valor), currency: 'BRL', content_name: nome, content_type: 'product', num_items: 1 }); };
     var ir = function (link, valor, nome) {
       pixel(valor, nome); ss('rl_comprou', '1');
-      if (real(link)) w.location.href = link;
+      if (real(link)) w.location.href = w.comUtm ? w.comUtm(link) : link; /* leva as UTMs do anúncio para a Cakto */
       else alert('Modo teste: o link da Cakto da oferta de R$ ' + valor + ' ainda não foi colocado no código.');
     };
 
@@ -1703,7 +1724,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
         '<p class="rl__p">Por mais <b>R$ ' + mais + '</b> leve o <b>Kit Completo</b> e ganhe os <b>4 bônus</b>.</p>' +
         '<p class="rl__big">R$&nbsp;' + u.preco + '</p><p class="rl__old">no lugar de <s>R$&nbsp;' + c.preco + '</s></p>' +
         '<span class="rl__save">Você economiza R$ ' + economia + '</span>' +
-        '<ul class="rl__list"><li>✅ Livro com as 100 receitas de 17 países</li><li>🎁 Bônus 1: Guia de Substituições Inteligentes</li><li>🎁 Bônus 2: Precificação e Vendas no Natal</li><li>🎁 Bônus 3: Cardápios Prontos Internacionais</li><li>🎁 Bônus 4: Embalagens e Apresentação para Vendas</li></ul>' +
+        '<ul class="rl__list"><li>✅ Cardápio Mundial com as 100 receitas de 17 países (PDF)</li><li>🎁 Bônus 1: Guia de Substituições Inteligentes</li><li>🎁 Bônus 2: Precificação e Vendas no Natal</li><li>🎁 Bônus 3: Cardápios Prontos Internacionais</li><li>🎁 Bônus 4: Embalagens e Apresentação para Vendas</li></ul>' +
         '<button class="btn btn--green btn--shine" type="button" data-rl-sim>SIM, QUERO O KIT COMPLETO →</button>' +
         '<button class="rl__no" type="button" data-rl-nao>Não, obrigada. Quero só o Kit Essencial por R$&nbsp;' + e.preco + '</button></div>';
       var sim = body.querySelector('[data-rl-sim]');
@@ -1714,7 +1735,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
     var abrirUpgrade = function () {
       if (!up) {
         up = criar('rlUpgrade', '🎁 Presente antes do pagamento');
-        up._fechar = function () { fechar(up); };
+        up._fechar = function () { fechar(up); ss('rl_up_fechou', '1'); }; /* fechou a roleta: o próximo clique no Essencial vai direto ao checkout */
         up.querySelector('.rl__x').onclick = up._fechar;
       }
       if (upFim()) { resultadoUp(); abrir(up); return; } /* já girou: volta direto para o resultado, sem girar de novo */
@@ -1725,7 +1746,10 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
         '<p class="rl__p">Você escolheu o <b>Kit Essencial</b>. Antes de pagar, gire e libere o <b>Kit Completo com os 4 bônus</b> por um valor especial.</p>' +
         '<div class="rl__wheel"><span class="rl__pin"></span>' + roda(rot) + '<span class="rl__hub">🎄</span></div>' +
         '<p class="rl__hint">Toda fatia é premiada 😉</p>' +
-        '<button class="btn rl__btn-spin" type="button">🎁 GIRAR ROLETA →</button></div>';
+        '<button class="btn rl__btn-spin" type="button">🎁 GIRAR ROLETA →</button>' +
+        '<button class="rl__no" type="button" data-rl-nao>Não, obrigada. Seguir para o Kit Essencial por R$&nbsp;' + FUNIL.essencial.preco + '</button></div>';
+      /* o checkout do Essencial nunca fica preso na roleta: dá para seguir sem girar */
+      body.querySelector('[data-rl-nao]').onclick = function () { ir(FUNIL.essencial.link, FUNIL.essencial.preco, 'Kit Essencial'); };
       body.querySelector('.btn').onclick = function () {
         girar(up, 2 * Math.floor(Math.random() * 3), rot.length, function () { resultadoUp(); focar(up); });
       };
@@ -1735,7 +1759,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
     /* intercepta o clique antes do pixel da página (o InitiateCheckout sai quando a pessoa escolhe de verdade) */
     d.addEventListener('click', function (ev) {
       var a = ev.target.closest && ev.target.closest('[data-checkout="essencial"]');
-      if (!a || !ativo(FUNIL.upgrade.link)) return;
+      if (!a || !ativo(FUNIL.upgrade.link) || ss('rl_up_fechou')) return;
       var fim = upFim();
       if (fim && fim <= Date.now()) return; /* oferta da roleta já encerrada: segue direto para o checkout do Essencial */
       ev.preventDefault(); ev.stopPropagation();
@@ -1747,9 +1771,12 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
     /* ==========================================================
        2) ROLETA DE SAÍDA: mouse saindo pelo topo (computador) ou botão voltar
        ========================================================== */
-    var ex = null, viaVoltar = false;
+    var ex = null, viaVoltar = false, saidaUsada = false;
     var abrirSaida = function () {
-      if (aberto || ls('rl_saida') || ss('rl_comprou') || !ativo(FUNIL.saida.link)) return false;
+      /* trava tripla contra disparo repetido (no celular o "voltar" pode chegar 2 vezes seguidas e o armazenamento pode estar bloqueado):
+         memória da página + esta visita + o navegador */
+      if (saidaUsada || aberto || ls('rl_saida') || ss('rl_saida_visto') || ss('rl_comprou') || !ativo(FUNIL.saida.link)) return false;
+      saidaUsada = true; ss('rl_saida_visto', '1');
       ls('rl_saida', '1'); /* aparece uma vez só neste navegador: "se você sair, volta ao preço normal" é verdade */
       var e = FUNIL.essencial, s = FUNIL.saida;
       var rot = []; for (var i = 0; i < 6; i++) rot.push('R$ ' + s.preco);
@@ -1799,7 +1826,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
       history.pushState({ rl: 1 }, '', location.href);
       w.addEventListener('popstate', function (ev) {
         var base = ev.state && ev.state.rlBase;
-        if (up && aberto === up) { fechar(up); if (base) history.pushState({ rl: 1 }, '', location.href); return; } /* voltar com a roleta do Essencial aberta só fecha a roleta */
+        if (up && aberto === up) { up._fechar(); if (base) history.pushState({ rl: 1 }, '', location.href); return; } /* voltar com a roleta do Essencial aberta só fecha a roleta */
         if (!base) return;
         if (ex && aberto === ex) { fechar(ex); history.back(); return; }
         viaVoltar = true;

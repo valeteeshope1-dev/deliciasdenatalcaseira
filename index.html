@@ -1876,14 +1876,18 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
       var ev = ['touchstart', 'touchend', 'pointerdown', 'click', 'scroll'];
       function retry() { if (vis && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
       v.addEventListener('playing', function () { ev.forEach(function (x) { window.removeEventListener(x, retry); }); });
-      function tocar() { var p = v.play(); if (p && p.catch) p.catch(function () {
+      v.addEventListener('canplay', retry);
+      function carregar() {
+        if (!v.poster) v.poster = v.getAttribute('data-poster');
+        if (!v.src) { v.preload = 'auto'; v.src = (window.innerWidth < 640 && v.getAttribute('data-src-mobile')) || v.getAttribute('data-src'); }
+      }
+      function tocar() { carregar(); var p = v.play(); if (p && p.catch) p.catch(function () {
         ev.forEach(function (x) { window.addEventListener(x, retry, { passive: true }); });
       }); }
       var pio = new IntersectionObserver(function (en) {
         if (!en[0].isIntersecting) return;
         pio.disconnect();
-        if (!v.poster) v.poster = v.getAttribute('data-poster');
-        if (!v.src) { v.preload = 'auto'; v.src = (window.innerWidth < 640 && v.getAttribute('data-src-mobile')) || v.getAttribute('data-src'); v.load(); }
+        carregar();
       }, { rootMargin: '1500px 0px' });
       pio.observe(v);
       new IntersectionObserver(function (entries) {

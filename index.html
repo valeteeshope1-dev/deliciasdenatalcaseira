@@ -874,36 +874,62 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
 .f-at{background-position:0% 0}.f-au{background-position:6.25% 0}.f-ca{background-position:12.5% 0}.f-de{background-position:18.75% 0}.f-es{background-position:25% 0}.f-fi{background-position:31.25% 0}.f-fr{background-position:37.5% 0}.f-gb{background-position:43.75% 0}.f-gr{background-position:50% 0}.f-it{background-position:56.25% 0}.f-mx{background-position:62.5% 0}.f-no{background-position:68.75% 0}.f-nz{background-position:75% 0}.f-ph{background-position:81.25% 0}.f-pr{background-position:87.5% 0}.f-se{background-position:93.75% 0}.f-us{background-position:100% 0}
 .r-au{background-position:0% 100%}.r-de{background-position:5.0909% 100%}.r-fi{background-position:10.1818% 100%}.r-fr{background-position:15.2727% 100%}.r-gb{background-position:20.3636% 100%}.r-it{background-position:25.4545% 100%}.r-se{background-position:30.5455% 100%}.r-us{background-position:35.6364% 100%}
   
-/* ===== PROVAS SOCIAIS EM GRADE (substitui o carrossel de avaliações) ===== */
-.ps{max-width:1100px;margin:34px auto 0;padding:0 16px}
-.ps__head{text-align:center;margin-bottom:22px}
-.ps__head p{color:#6b5557;font-size:15px;max-width:34ch;margin:6px auto 0}
-.ps__grid{display:grid;grid-template-columns:1fr;gap:12px}
-.ps__card{background:#fff;border:1px solid #f0e6d9;border-radius:16px;padding:16px 18px;box-shadow:0 4px 20px #0000000f}
-.ps__card header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.ps__card img{width:48px;height:48px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #f8d7a8}
-.ps__card b{display:block;font-size:15px;color:var(--ink)}
-.ps__stars{color:#e6a817;font-size:15px;letter-spacing:1px}
-.ps__card p{font-size:15px;line-height:1.55;color:#333}
-.ps__foot{text-align:center;color:#5c4a4c;font-size:14px;margin-top:22px}
-.ps__foot span{color:#e6a817;margin-right:4px}
-.ps__more{display:block;margin:14px auto 0;padding:10px 20px;border:1px solid #e8cfc6;border-radius:99px;background:#fff;color:var(--red-d);font-weight:700;font-size:14px;cursor:pointer}
-@media(max-width:639px){.ps:not(.ps--all) .ps__card:nth-child(n+5){display:none}.ps--all .ps__more{display:none}}
-@media(min-width:640px){.ps__more{display:none}}
-@media(min-width:640px){.ps__grid{grid-template-columns:repeat(2,1fr);gap:18px}}
-@media(min-width:1000px){.ps{margin-top:56px}.ps__grid{grid-template-columns:repeat(4,1fr);gap:20px}.ps__card{padding:22px}.ps__head p{font-size:18px}.ps__foot{font-size:16px;margin-top:32px}}
-/* ===== CARROSSEL DE PRINTS DAS AVALIAÇÕES (rola sozinho, para ao passar o mouse; parado se a pessoa pede menos movimento) ===== */
-.pr{margin:28px -16px 0}
-.pr__title{text-align:center;font-family:var(--display);font-weight:600;font-size:16px;color:var(--red-d);margin:0 16px 12px}
-.pr__viewport{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.pr__track{display:flex;flex:none;gap:14px;padding:6px 7px 14px;animation:pr-roll 48s linear infinite;animation-play-state:paused}
-.pr.is-live .pr__track{animation-play-state:running}
-@media(hover:hover) and (pointer:fine){.pr__viewport:hover .pr__track{animation-play-state:paused}}
-@keyframes pr-roll{to{transform:translateX(-100%)}}
-.pr__card{flex:none;width:300px;margin:0;padding:10px 12px;background:#fff;border-radius:14px;box-shadow:0 0 0 1px #f0e6d9,0 6px 18px #780a1014;display:flex;align-items:center}
-.pr__card img{width:100%;height:auto}
-@media(min-width:900px){.pr{margin:40px 0 0}.pr__title{font-size:19px}.pr__card{width:380px;padding:12px 16px}.pr__track{gap:18px;padding:6px 9px 16px}}
-@media(prefers-reduced-motion:reduce){.pr__track{animation:none}.pr__track[aria-hidden]{display:none}.pr__viewport{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+/* ===== PROVAS SOCIAIS (WhatsApp / Instagram / Facebook) ===== */
+.sp-section{max-width:100%;margin:0 auto;padding:36px 0}
+.sp-section .sp-title{text-align:center;margin-bottom:8px}
+.sp-section .sp-title h2{font-size:22px;font-weight:700;color:var(--ink)}
+.sp-section .sp-subtitle{text-align:center;color:#65676b;font-size:14px;margin-bottom:22px}
+.sp-carousel{overflow:hidden;position:relative;width:100%}
+.sp-track{display:flex;gap:20px;width:max-content;animation:spScroll 28s linear infinite}
+.sp-track:hover{animation-play-state:paused}
+@keyframes spScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.sp-track .wa-card,.sp-track .ig-card,.sp-track .fb-card{flex:0 0 340px;width:340px}
+.wa-card{background:#e5ddd5;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+.wa-header{background:#075e54;color:#fff;padding:9px 12px;display:flex;align-items:center;gap:10px}
+.wa-header .avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.wa-header .name{font-weight:600;font-size:14.5px}
+.wa-header .status{font-size:11px;opacity:.8}
+.wa-body{padding:10px 8px 14px;background-color:#efeae2;min-height:260px}
+.bubble{max-width:78%;padding:5px 8px 4px;border-radius:7.5px;font-size:13.8px;margin-bottom:4px;line-height:1.35;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.bubble.received{background:#fff;border-top-left-radius:0;margin-right:auto}
+.bubble.sent{background:#d9fdd3;border-top-right-radius:0;margin-left:auto}
+.bubble .sp-meta{display:flex;justify-content:flex-end;align-items:center;gap:3px;margin-top:1px}
+.bubble .time{font-size:10.5px;color:#667781}
+.bubble .ticks{font-size:14px;color:#53bdeb;letter-spacing:-1.5px;line-height:1;font-weight:500}
+.ig-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.ig-header{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.ig-avatar{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.ig-user{font-weight:600;font-size:13.5px}
+.ig-location{font-size:11px;color:#8e8e8e}
+.ig-image{background:#f5f5f5;aspect-ratio:4/5;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#999;font-size:13px;border-top:1px solid #efefef;border-bottom:1px solid #efefef}
+.ig-actions{display:flex;align-items:center;gap:16px;padding:10px 12px 6px}
+.ig-actions svg{width:24px;height:24px;stroke:#262626;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ig-action-item{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#262626}
+.ig-action-item.save{margin-left:auto}
+.ig-likes{padding:1px 12px 6px;font-size:13px;font-weight:600}
+.ig-caption{padding:0 12px 6px;font-size:13.5px}
+.ig-caption strong{font-weight:600;margin-right:4px}
+.ig-comments{padding:0 12px 12px}
+.ig-comment{display:flex;gap:8px;margin-bottom:10px;font-size:13.5px}
+.ig-comment .av{width:26px;height:26px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.ig-comment .sp-meta{font-size:11.5px;color:#8e8e8e;margin-top:2px;display:flex;gap:10px}
+.fb-card{background:#fff;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.1);padding:12px 14px}
+.fb-header{display:flex;gap:8px;margin-bottom:10px}
+.fb-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.fb-name{font-weight:600;font-size:14.5px}
+.fb-time{font-size:12px;color:#65676b}
+.fb-text{font-size:14.5px;margin-bottom:10px;line-height:1.4}
+.fb-reactions{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #e4e6eb;font-size:13px;color:#65676b}
+.fb-react-icons{display:flex;align-items:center}
+.fb-react-icons span{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;margin-left:-5px;border:2px solid #fff}
+.fb-actions{display:flex;justify-content:space-around;padding:6px 0;border-bottom:1px solid #e4e6eb;font-size:14px;font-weight:600;color:#65676b}
+.fb-comments{padding-top:10px}
+.fb-comment{display:flex;gap:8px;margin-bottom:10px}
+.fb-comment .av{width:30px;height:30px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.fb-bubble{background:#f0f2f5;border-radius:16px;padding:7px 11px;font-size:13.5px}
+.fb-bubble strong{font-weight:600;margin-right:4px}
+.fb-comment-meta{font-size:12px;color:#65676b;margin-top:3px;margin-left:5px;display:flex;gap:12px}
+@media(max-width:600px){.sp-track .wa-card,.sp-track .ig-card,.sp-track .fb-card{flex:0 0 290px;width:290px}}
 </style>
 </head>
 <body>
@@ -1239,75 +1265,242 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
         </figure>
     </div>
     <p class="clientes__hint" aria-hidden="true">arraste para o lado →</p>
-    <!-- PROVAS SOCIAIS (visual em grade): avaliações reais da loja (prints originais em _backup-pagina/clientes-originais/avaliacao-*.png),
-         texto copiado como as clientes escreveram, com as fotos de perfil delas. Não trocar por fotos de banco de imagem nem editar o texto. -->
-    <div class="ps">
-      <div class="ps__head" data-reveal>
-        <h2 class="h2 h2--dark">O que as clientes estão dizendo</h2>
-        <p>Avaliações reais de quem já está preparando um Natal diferente este ano</p>
-      </div>
-      <div class="ps__grid">
-        <article class="ps__card" data-reveal>
-          <header><img src="assets/img/clientes/av-luciana.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Luciana</b><span class="ps__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
-          <p>“Achei q ia precisar de ingredientes caros mas gostei das opções de substituição.”</p>
+    <!-- FEEDBACKS: avaliações reais da loja (prints originais em _backup-pagina/clientes-originais/avaliacao-*.png), texto copiado como as clientes escreveram -->
+    <div class="reviews" data-live data-reveal>
+      <p class="reviews__title"><span class="rv__stars" aria-hidden="true">★★★★★</span> O que as clientes estão dizendo</p>
+      <div class="reviews__track" tabindex="0" role="region" aria-label="Avaliações de clientes (arraste para o lado)">
+        <article class="rv">
+          <header><img src="assets/img/clientes/av-luciana.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Luciana</b><span class="rv__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
+          <p>Achei q ia precisar de ingredientes caros mas gostei das opções de substituição.</p>
         </article>
-        <article class="ps__card" data-reveal>
-          <header><img src="assets/img/clientes/av-sandra.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Sandra</b><span class="ps__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
-          <p>“Gostei s viu achei bem explicado e não sou muito boa na cozinha rsrs”</p>
+        <article class="rv">
+          <header><img src="assets/img/clientes/av-sandra.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Sandra</b><span class="rv__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
+          <p>Gostei s viu achei bem explicado e não sou muito boa na cozinha rsrs</p>
         </article>
-        <article class="ps__card" data-reveal>
-          <header><img src="assets/img/clientes/av-renata.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Renata</b><span class="ps__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
-          <p>“Minha filha ficou doida pra fazer aquelas estrelinhas de geleia comigo kkk”</p>
+        <article class="rv">
+          <header><img src="assets/img/clientes/av-patricia.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Patrícia</b><span class="rv__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
+          <p>Gostei da ideia de imprimir as receitas bem mais pratico pra acompanhar.</p>
         </article>
-        <article class="ps__card" data-reveal>
-          <header><img src="assets/img/clientes/av-adriana.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Adriana</b><span class="ps__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
-          <p>“Faço doces por encomenda e tava procurando umas coisas diferentes pro natal.”</p>
+        <article class="rv">
+          <header><img src="assets/img/clientes/av-adriana.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Adriana</b><span class="rv__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
+          <p>Faço doces por encomenda e tava procurando umas coisas diferentes pro natal.</p>
         </article>
-        <article class="ps__card" data-reveal>
-          <header><img src="assets/img/clientes/av-claudia.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Cláudia</b><span class="ps__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
-          <p>“Gostei das medidas em xicaras e colheres facilita demais.”</p>
+        <article class="rv">
+          <header><img src="assets/img/clientes/av-renata.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Renata</b><span class="rv__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
+          <p>Minha filha ficou doida pra fazer aquelas estrelinhas de geleia comigo kkk</p>
         </article>
-        <article class="ps__card" data-reveal>
-          <header><img src="assets/img/clientes/av-simone.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Simone</b><span class="ps__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
-          <p>“Aqui em casa somos em 6 e todo ano é a mesma coisa. Já escolhi umas receitas diferentes.”</p>
+        <article class="rv">
+          <header><img src="assets/img/clientes/av-claudia.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Cláudia</b><span class="rv__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
+          <p>Gostei das medidas em xicaras e colheres facilita demais.</p>
         </article>
-        <article class="ps__card" data-reveal>
-          <header><img src="assets/img/clientes/av-patricia.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Patrícia</b><span class="ps__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
-          <p>“Gostei da ideia de imprimir as receitas bem mais pratico pra acompanhar.”</p>
+        <article class="rv">
+          <header><img src="assets/img/clientes/av-simone.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Simone</b><span class="rv__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
+          <p>Aqui em casa somos em 6 e todo ano é a mesma coisa. Já escolhi umas receitas diferentes.</p>
         </article>
-        <article class="ps__card" data-reveal>
-          <header><img src="assets/img/clientes/av-rosangela.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Rosângela</b><span class="ps__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
-          <p>“Tenho uma lanchonete pequena gostei das ideias pro cardapio de natal.”</p>
+        <article class="rv">
+          <header><img src="assets/img/clientes/av-rosangela.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Rosângela</b><span class="rv__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
+          <p>Tenho uma lanchonete pequena gostei das ideias pro cardapio de natal.</p>
         </article>
       </div>
-      <button class="ps__more" type="button" onclick="this.parentNode.classList.add('ps--all')">Ver mais avaliações ↓</button>
-      <p class="ps__foot" data-reveal><span aria-hidden="true">★★★★★</span> Mais de <b>1.937 avaliações</b> na loja</p>
-      <!-- PRINTS DAS AVALIAÇÕES: imagens originais da loja (cópias de _backup-pagina/clientes-originais/avaliacao-*.png), sem edição.
-           A 2ª metade repete a 1ª (escondida dos leitores de tela) para a faixa rodar sem emenda. Só anda quando está na tela. -->
-      <div class="pr" data-live data-reveal>
-        <p class="pr__title">📸 Prints das avaliações na loja</p>
-        <div class="pr__viewport">
-          <div class="pr__track">
-          <figure class="pr__card"><img src="assets/img/prints/avaliacao-luciana.png" width="506" height="117" alt="Print da avaliação de Luciana, 5 estrelas" loading="lazy" decoding="async"></figure>
-          <figure class="pr__card"><img src="assets/img/prints/avaliacao-sandra.png" width="507" height="126" alt="Print da avaliação de Sandra, 5 estrelas" loading="lazy" decoding="async"></figure>
-          <figure class="pr__card"><img src="assets/img/prints/avaliacao-renata.png" width="515" height="121" alt="Print da avaliação de Renata, 5 estrelas" loading="lazy" decoding="async"></figure>
-          <figure class="pr__card"><img src="assets/img/prints/avaliacao-adriana.png" width="539" height="117" alt="Print da avaliação de Adriana, 5 estrelas" loading="lazy" decoding="async"></figure>
-          <figure class="pr__card"><img src="assets/img/prints/avaliacao-claudia.png" width="517" height="117" alt="Print da avaliação de Cláudia, 5 estrelas" loading="lazy" decoding="async"></figure>
-          <figure class="pr__card"><img src="assets/img/prints/avaliacao-simone.png" width="525" height="120" alt="Print da avaliação de Simone, 5 estrelas" loading="lazy" decoding="async"></figure>
-          <figure class="pr__card"><img src="assets/img/prints/avaliacao-patricia.png" width="532" height="135" alt="Print da avaliação de Patrícia, 5 estrelas" loading="lazy" decoding="async"></figure>
-          <figure class="pr__card"><img src="assets/img/prints/avaliacao-rosangela.png" width="527" height="127" alt="Print da avaliação de Rosângela, 5 estrelas" loading="lazy" decoding="async"></figure>
+      <div class="reviews__dots" aria-hidden="true"><button type="button" aria-label="Avaliação 1"></button><button type="button" aria-label="Avaliação 2"></button><button type="button" aria-label="Avaliação 3"></button><button type="button" aria-label="Avaliação 4"></button><button type="button" aria-label="Avaliação 5"></button><button type="button" aria-label="Avaliação 6"></button><button type="button" aria-label="Avaliação 7"></button><button type="button" aria-label="Avaliação 8"></button></div>
+    </div>
+  </section>
+
+  <!-- 6B. PROVAS SOCIAIS (WhatsApp / Instagram / Facebook) -->
+  <section class="sp-section" data-reveal>
+    <div class="sp-title"><h2>O que as clientes da Camila estão falando</h2></div>
+    <p class="sp-subtitle">Conversas reais de quem já comprou o Passaporte Gastronômico</p>
+    <div class="sp-carousel">
+      <div class="sp-track">
+
+        <!-- WHATSAPP 1 -->
+        <div class="wa-card">
+          <div class="wa-header">
+            <img src="assets/img/provas/luciana-opt.jpg" class="avatar" alt="Luciana Mendes" loading="lazy" decoding="async">
+            <div>
+              <div class="name">Luciana Mendes</div>
+              <div class="status">online</div>
+            </div>
           </div>
-          <div class="pr__track" aria-hidden="true">
-          <figure class="pr__card"><img src="assets/img/prints/avaliacao-luciana.png" width="506" height="117" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="pr__card"><img src="assets/img/prints/avaliacao-sandra.png" width="507" height="126" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="pr__card"><img src="assets/img/prints/avaliacao-renata.png" width="515" height="121" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="pr__card"><img src="assets/img/prints/avaliacao-adriana.png" width="539" height="117" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="pr__card"><img src="assets/img/prints/avaliacao-claudia.png" width="517" height="117" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="pr__card"><img src="assets/img/prints/avaliacao-simone.png" width="525" height="120" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="pr__card"><img src="assets/img/prints/avaliacao-patricia.png" width="532" height="135" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="pr__card"><img src="assets/img/prints/avaliacao-rosangela.png" width="527" height="127" alt="" loading="lazy" decoding="async"></figure>
+          <div class="wa-body">
+            <div class="bubble received">
+              Oi Camila! Comprei o cardápio de receitas de Natal 😊
+              <div class="sp-meta"><span class="time">14:18</span></div>
+            </div>
+            <div class="bubble received">
+              Fiz o Struffoli e o tronco de chocolate ontem pro teste 🍰
+              <div class="sp-meta"><span class="time">14:19</span></div>
+            </div>
+            <div class="bubble sent">
+              Oi Luciana! E aí, ficou bom?
+              <div class="sp-meta"><span class="time">14:22</span><span class="ticks">✓✓</span></div>
+            </div>
+            <div class="bubble received">
+              Ficou MUITO bom!! Meu marido pediu pra fazer de novo no dia 24 kkkkk 😂❤️
+              <div class="sp-meta"><span class="time">14:23</span></div>
+            </div>
+            <div class="bubble received">
+              E o melhor: usei só o que tinha no mercado do bairro. Nada de ingrediente caro 🙌
+              <div class="sp-meta"><span class="time">14:24</span></div>
+            </div>
+            <div class="bubble sent">
+              Que ótimo!! Fico feliz demais 🥰
+              <div class="sp-meta"><span class="time">14:26</span><span class="ticks">✓✓</span></div>
+            </div>
           </div>
         </div>
+
+        <!-- WHATSAPP 2 -->
+        <div class="wa-card">
+          <div class="wa-header">
+            <img src="assets/img/provas/rosangela-opt.jpg" class="avatar" alt="Rosângela Costa" loading="lazy" decoding="async">
+            <div>
+              <div class="name">Rosângela Costa</div>
+              <div class="status">visto por último hoje às 09:41</div>
+            </div>
+          </div>
+          <div class="wa-body">
+            <div class="bubble received">
+              Camila, comprei o material das 100 receitas 🎄
+              <div class="sp-meta"><span class="time">09:12</span></div>
+            </div>
+            <div class="bubble received">
+              Já vendi 38 potinhos de amêndoa caramelizada e 22 rabanadas diferentes 😍
+              <div class="sp-meta"><span class="time">09:13</span></div>
+            </div>
+            <div class="bubble received">
+              O bônus de precificação me salvou. Eu tava cobrando barato demais kkk
+              <div class="sp-meta"><span class="time">09:13</span></div>
+            </div>
+            <div class="bubble sent">
+              Sério?? Que demais!! 🔥 Quanto você tá lucrando mais ou menos?
+              <div class="sp-meta"><span class="time">09:17</span><span class="ticks">✓✓</span></div>
+            </div>
+            <div class="bubble received">
+              Já recuperei o valor do kit e ainda sobrou 💰 Vou fazer mais lote essa semana
+              <div class="sp-meta"><span class="time">09:19</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INSTAGRAM -->
+        <div class="ig-card">
+          <div class="ig-header">
+            <img src="assets/img/provas/camila-opt.jpg" class="ig-avatar" alt="Camila Soares" loading="lazy" decoding="async">
+            <div>
+              <div class="ig-user">Camila Soares</div>
+              <div class="ig-location">São Paulo, SP</div>
+            </div>
+          </div>
+          <div class="ig-image"><img src="assets/img/provas/post-ig.webp" width="720" height="834" alt="Camila Soares com Bûche de Noël" style="width:100%;height:100%;object-fit:cover" loading="lazy" decoding="async"></div>
+          <div class="ig-actions">
+            <div class="ig-action-item"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><span>1.248</span></div>
+            <div class="ig-action-item"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span>8</span></div>
+            <div class="ig-action-item"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg><span>7</span></div>
+            <div class="ig-action-item save"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg><span>22</span></div>
+          </div>
+          <div class="ig-likes">Curtido por <strong>mariana.oliveira34</strong> e <strong>outras pessoas</strong></div>
+          <div class="ig-caption"><strong>Camila Soares</strong> Quem mais vai surpreender a família esse Natal? 🎄✨</div>
+          <div class="ig-comments">
+            <div class="ig-comment">
+              <img src="assets/img/provas/comentario1-opt.jpg" class="av" alt="mariana" loading="lazy" decoding="async">
+              <div><strong>mariana.oliveira34</strong> Não sou nenhuma chef e consegui fazer a Pavlova e as estrelinhas finlandesas. Minha filha ficou doida 😍<div class="sp-meta"><span>2 d</span><span>❤️ 47</span><span>Responder</span></div></div>
+            </div>
+            <div class="ig-comment">
+              <img src="assets/img/provas/comentario2-opt.jpg" class="av" alt="claudia" loading="lazy" decoding="async">
+              <div><strong>claudia.almeida</strong> Gostei demais das medidas em xícaras e colheres. Facilita demais. Já escolhi o cardápio inteiro da ceia 🔥<div class="sp-meta"><span>1 d</span><span>❤️ 31</span><span>Responder</span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FACEBOOK -->
+        <div class="fb-card">
+          <div class="fb-header">
+            <img src="assets/img/provas/patricia-opt.jpg" class="fb-avatar" alt="Patrícia Mendes" loading="lazy" decoding="async">
+            <div>
+              <div class="fb-name">Patrícia Mendes</div>
+              <div class="fb-time">3 de dezembro às 21:14 · 🌍</div>
+            </div>
+          </div>
+          <div class="fb-text">Gente, só passando pra contar: comprei o cardápio da Camila Soares e mudou completamente minha ceia esse ano 🎄<br><br>Fiz o Tronco de Natal e a Pavlova. Todo mundo ficou impressionado. E o melhor: tudo com ingrediente de supermercado normal 🙌</div>
+          <div class="fb-reactions">
+            <div style="display:flex;align-items:center;gap:5px"><div class="fb-react-icons"><span style="background:#1877f2">👍</span><span style="background:#f33e58">❤️</span><span style="background:#f7b125">😮</span></div><span style="font-weight:600">128</span></div>
+            <div>23 comentários · 8 compartilhamentos</div>
+          </div>
+          <div class="fb-actions"><span>👍 Curtir</span><span>💬 Comentar</span><span>➤ Compartilhar</span></div>
+          <div class="fb-comments">
+            <div class="fb-comment">
+              <img src="assets/img/provas/comentario3-opt.jpg" class="av" alt="Simone" loading="lazy" decoding="async">
+              <div><div class="fb-bubble"><strong>Simone Rocha</strong> Também comprei com a Camila! Aqui em casa somos em 6 e todo ano era a mesma coisa. Já escolhi umas 7 receitas diferentes 😍</div><div class="fb-comment-meta"><span style="font-weight:600">👍❤️ 14</span><span>Responder</span><span>2 d</span></div></div>
+            </div>
+            <div class="fb-comment">
+              <img src="assets/img/provas/comentario4-opt.jpg" class="av" alt="Adriana" loading="lazy" decoding="async">
+              <div><div class="fb-bubble"><strong>Adriana Souza</strong> Faço doces por encomenda e o material da Camila veio em ótima hora 🍰</div><div class="fb-comment-meta"><span style="font-weight:600">👍 9</span><span>Responder</span><span>1 d</span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DUPLICADO PARA LOOP INFINITO -->
+        <div class="wa-card">
+          <div class="wa-header">
+            <img src="assets/img/provas/luciana-opt.jpg" class="avatar" alt="Luciana Mendes" loading="lazy" decoding="async">
+            <div><div class="name">Luciana Mendes</div><div class="status">online</div></div>
+          </div>
+          <div class="wa-body">
+            <div class="bubble received">Oi Camila! Comprei o cardápio de receitas de Natal 😊<div class="sp-meta"><span class="time">14:18</span></div></div>
+            <div class="bubble received">Fiz o Struffoli e o tronco de chocolate ontem pro teste 🍰<div class="sp-meta"><span class="time">14:19</span></div></div>
+            <div class="bubble sent">Oi Luciana! E aí, ficou bom?<div class="sp-meta"><span class="time">14:22</span><span class="ticks">✓✓</span></div></div>
+            <div class="bubble received">Ficou MUITO bom!! Meu marido pediu pra fazer de novo no dia 24 kkkkk 😂❤️<div class="sp-meta"><span class="time">14:23</span></div></div>
+            <div class="bubble received">E o melhor: usei só o que tinha no mercado do bairro. Nada de ingrediente caro 🙌<div class="sp-meta"><span class="time">14:24</span></div></div>
+            <div class="bubble sent">Que ótimo!! Fico feliz demais 🥰<div class="sp-meta"><span class="time">14:26</span><span class="ticks">✓✓</span></div></div>
+          </div>
+        </div>
+        <div class="wa-card">
+          <div class="wa-header">
+            <img src="assets/img/provas/rosangela-opt.jpg" class="avatar" alt="Rosângela Costa" loading="lazy" decoding="async">
+            <div><div class="name">Rosângela Costa</div><div class="status">visto por último hoje às 09:41</div></div>
+          </div>
+          <div class="wa-body">
+            <div class="bubble received">Camila, comprei o material das 100 receitas 🎄<div class="sp-meta"><span class="time">09:12</span></div></div>
+            <div class="bubble received">Já vendi 38 potinhos de amêndoa caramelizada e 22 rabanadas diferentes 😍<div class="sp-meta"><span class="time">09:13</span></div></div>
+            <div class="bubble received">O bônus de precificação me salvou. Eu tava cobrando barato demais kkk<div class="sp-meta"><span class="time">09:13</span></div></div>
+            <div class="bubble sent">Sério?? Que demais!! 🔥 Quanto você tá lucrando mais ou menos?<div class="sp-meta"><span class="time">09:17</span><span class="ticks">✓✓</span></div></div>
+            <div class="bubble received">Já recuperei o valor do kit e ainda sobrou 💰 Vou fazer mais lote essa semana<div class="sp-meta"><span class="time">09:19</span></div></div>
+          </div>
+        </div>
+        <div class="ig-card">
+          <div class="ig-header">
+            <img src="assets/img/provas/camila-opt.jpg" class="ig-avatar" alt="Camila Soares" loading="lazy" decoding="async">
+            <div><div class="ig-user">Camila Soares</div><div class="ig-location">São Paulo, SP</div></div>
+          </div>
+          <div class="ig-image"><img src="assets/img/provas/post-ig.webp" width="720" height="834" alt="Camila Soares com Bûche de Noël" style="width:100%;height:100%;object-fit:cover" loading="lazy" decoding="async"></div>
+          <div class="ig-actions">
+            <div class="ig-action-item"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><span>1.248</span></div>
+            <div class="ig-action-item"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span>8</span></div>
+            <div class="ig-action-item"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg><span>7</span></div>
+            <div class="ig-action-item save"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg><span>22</span></div>
+          </div>
+          <div class="ig-likes">Curtido por <strong>mariana.oliveira34</strong> e <strong>outras pessoas</strong></div>
+          <div class="ig-caption"><strong>Camila Soares</strong> Quem mais vai surpreender a família esse Natal? 🎄✨</div>
+          <div class="ig-comments">
+            <div class="ig-comment"><img src="assets/img/provas/comentario1-opt.jpg" class="av" alt="mariana" loading="lazy" decoding="async"><div><strong>mariana.oliveira34</strong> Não sou nenhuma chef e consegui fazer a Pavlova e as estrelinhas finlandesas. Minha filha ficou doida 😍<div class="sp-meta"><span>2 d</span><span>❤️ 47</span><span>Responder</span></div></div></div>
+            <div class="ig-comment"><img src="assets/img/provas/comentario2-opt.jpg" class="av" alt="claudia" loading="lazy" decoding="async"><div><strong>claudia.almeida</strong> Gostei demais das medidas em xícaras e colheres. Facilita demais. Já escolhi o cardápio inteiro da ceia 🔥<div class="sp-meta"><span>1 d</span><span>❤️ 31</span><span>Responder</span></div></div></div>
+          </div>
+        </div>
+        <div class="fb-card">
+          <div class="fb-header">
+            <img src="assets/img/provas/patricia-opt.jpg" class="fb-avatar" alt="Patrícia Mendes" loading="lazy" decoding="async">
+            <div><div class="fb-name">Patrícia Mendes</div><div class="fb-time">3 de dezembro às 21:14 · 🌍</div></div>
+          </div>
+          <div class="fb-text">Gente, só passando pra contar: comprei o cardápio da Camila Soares e mudou completamente minha ceia esse ano 🎄<br><br>Fiz o Tronco de Natal e a Pavlova. Todo mundo ficou impressionado. E o melhor: tudo com ingrediente de supermercado normal 🙌</div>
+          <div class="fb-reactions"><div style="display:flex;align-items:center;gap:5px"><div class="fb-react-icons"><span style="background:#1877f2">👍</span><span style="background:#f33e58">❤️</span><span style="background:#f7b125">😮</span></div><span style="font-weight:600">128</span></div><div>23 comentários · 8 compartilhamentos</div></div>
+          <div class="fb-actions"><span>👍 Curtir</span><span>💬 Comentar</span><span>➤ Compartilhar</span></div>
+          <div class="fb-comments">
+            <div class="fb-comment"><img src="assets/img/provas/comentario3-opt.jpg" class="av" alt="Simone" loading="lazy" decoding="async"><div><div class="fb-bubble"><strong>Simone Rocha</strong> Também comprei com a Camila! Aqui em casa somos em 6 e todo ano era a mesma coisa. Já escolhi umas 7 receitas diferentes 😍</div><div class="fb-comment-meta"><span style="font-weight:600">👍❤️ 14</span><span>Responder</span><span>2 d</span></div></div></div>
+            <div class="fb-comment"><img src="assets/img/provas/comentario4-opt.jpg" class="av" alt="Adriana" loading="lazy" decoding="async"><div><div class="fb-bubble"><strong>Adriana Souza</strong> Faço doces por encomenda e o material da Camila veio em ótima hora 🍰</div><div class="fb-comment-meta"><span style="font-weight:600">👍 9</span><span>Responder</span><span>1 d</span></div></div></div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>

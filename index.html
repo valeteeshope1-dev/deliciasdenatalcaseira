@@ -1152,7 +1152,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
           <li><span>✓</span>Medidas em xícaras e gramas, passo a passo simples</li>
         </ul>
         <figure class="about__media about__media--video" data-reveal style="--ar:9/16">
-          <video data-src="assets/video/receitas-v2.mp4" data-poster="assets/img/receitas-v2-poster.webp" muted loop playsinline preload="none" disablepictureinpicture width="720" height="1280" aria-label="Vídeo mostrando receitas do 100 Delícias Natalinas pelo Mundo: Tronco de Natal da França, Estrelas Folhadas da Finlândia, Biscoitos de Mel da Grécia, Rabanadas do Brasil e as páginas do PDF com passo a passo"></video>
+          <video data-src="assets/video/receitas-v2.mp4" data-src-mobile="assets/video/receitas-v2-mobile.mp4" data-poster="assets/img/receitas-v2-poster.webp" muted loop playsinline preload="none" disablepictureinpicture width="720" height="1280" aria-label="Vídeo mostrando receitas do 100 Delícias Natalinas pelo Mundo: Tronco de Natal da França, Estrelas Folhadas da Finlândia, Biscoitos de Mel da Grécia, Rabanadas do Brasil e as páginas do PDF com passo a passo"></video>
         </figure>
       </div>
     </div>
@@ -1870,19 +1870,26 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
 
     /* ===== VÍDEO CURTO (seção "O que é"): só baixa quando a pessoa chega perto; toca sem som e pausa fora da tela ===== */
     d.querySelectorAll('video[data-src]').forEach(function (v) {
+      var vis = false;
+      v.muted = true; v.defaultMuted = true; v.playsInline = true;
+      /* celular com economia de bateria/dados bloqueia o play automático: tenta de novo no primeiro toque na tela */
+      var ev = ['touchstart', 'touchend', 'pointerdown', 'click', 'scroll'];
+      function retry() { if (vis && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+      v.addEventListener('playing', function () { ev.forEach(function (x) { window.removeEventListener(x, retry); }); });
+      function tocar() { var p = v.play(); if (p && p.catch) p.catch(function () {
+        ev.forEach(function (x) { window.addEventListener(x, retry, { passive: true }); });
+      }); }
       var pio = new IntersectionObserver(function (en) {
         if (!en[0].isIntersecting) return;
         pio.disconnect();
         if (!v.poster) v.poster = v.getAttribute('data-poster');
+        if (!v.src) { v.preload = 'auto'; v.src = (window.innerWidth < 640 && v.getAttribute('data-src-mobile')) || v.getAttribute('data-src'); v.load(); }
       }, { rootMargin: '1500px 0px' });
       pio.observe(v);
       new IntersectionObserver(function (entries) {
-        var e = entries[0];
-        if (e.isIntersecting) {
-          if (!v.src) { v.src = v.getAttribute('data-src'); }
-          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-        } else if (v.src) { v.pause(); }
-      }, { rootMargin: '300px 0px' }).observe(v);
+        vis = entries[0].isIntersecting;
+        if (vis) tocar(); else if (v.src) v.pause();
+      }, { rootMargin: '100px 0px' }).observe(v);
     });
 
     /* ===== VITRINE: baixa as fotos antes de chegar nela (os cards correm de lado e o "lazy" do navegador não os vê) ===== */

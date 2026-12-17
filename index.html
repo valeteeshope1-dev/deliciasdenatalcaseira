@@ -881,7 +881,7 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
 .sp-section .sp-subtitle{text-align:center;color:#65676b;font-size:14px;margin-bottom:22px}
 .sp-carousel{overflow:hidden;position:relative;width:100%}
 .sp-track{display:flex;align-items:flex-start;gap:20px;width:max-content;animation:spScroll 28s linear infinite}
-.sp-track:hover{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){.sp-track:hover{animation-play-state:paused}}
 @keyframes spScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 .sp-track .wa-card,.sp-track .ig-card,.sp-track .fb-card{flex:0 0 340px;width:340px}
 .wa-card{background:#e5ddd5;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.1)}

@@ -726,28 +726,57 @@ p,li{text-wrap:pretty}
 @media(prefers-reduced-motion:reduce){.rv,.rv.is-cur{transform:none;opacity:1;transition:none}}
 /* "O que é": texto à esquerda e vídeo/foto à direita (no celular, um embaixo do outro) */
 .about{background:linear-gradient(180deg,#fff,#fff8f5)}
-.about__grid{display:grid;gap:24px}
-.about__txt .eyebrow{margin-bottom:8px}
-.about__txt{text-align:center}
-.about__txt p{font-size:15.5px;line-height:1.6;color:#3d2c2a;margin:0 0 12px}
-.about__list{list-style:none;padding:0;margin:16px auto 0;display:grid;gap:8px;max-width:420px;text-align:left}
-.about__list li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #f3d5d3;border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:600;color:var(--ink);box-shadow:0 4px 14px #780a100d}
+/* O QUE É: texto à esquerda e vídeo à direita também no celular (grade com áreas nomeadas) */
+.about__grid{display:grid;grid-template-columns:minmax(0,1fr) 44%;grid-template-areas:"head head" "copy media" "more more" "list list";column-gap:14px;align-items:center}
+.about__head{grid-area:head;text-align:center;margin-bottom:18px}
+.about__head .eyebrow{margin-bottom:8px}
+.about__head .h2{margin-bottom:0}
+.about__copy{grid-area:copy}
+.about__lead{font-family:var(--display);font-size:16px;font-weight:600;line-height:1.3;color:var(--ink);margin:0 0 10px}
+.about__lead b{color:var(--red)}
+.about__stats{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.about__stats li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #f3d5d3;border-radius:14px;padding:11px 12px;box-shadow:0 4px 14px #780a100d}
+.about__stats strong{flex:none;width:48px;text-align:center;font-family:var(--display);font-size:29px;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--red)}
+.about__stats .is-pdf{font-size:19px;letter-spacing:.02em;color:var(--green-d)}
+.about__stats span{font-size:13px;line-height:1.25;font-weight:600;color:#4a3436}
+.about__more{grid-area:more;margin-top:18px}
+.about__more p{font-size:15px;line-height:1.55;color:#3d2c2a;margin:0}
+.about__more b{color:var(--ink)}
+.about__more .about__imagine{margin-top:14px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#fff8e8,#fff1ef);box-shadow:inset 0 0 0 1px #f1dca3,0 4px 14px #9a6b0a12}
+.about__imagine .flag{width:1.05em;height:1.05em;margin-right:.3em}
+.nw{white-space:nowrap}
+.about__list{grid-area:list;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;text-align:left}
+.about__list li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #f3d5d3;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;color:var(--ink);box-shadow:0 4px 14px #780a100d}
 .about__list span{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-size:13px;font-weight:800}
-.about__media{position:relative;margin:0 auto;width:100%;max-width:400px;aspect-ratio:var(--ar,4/5);border-radius:26px;overflow:hidden;background:#ead6d4;isolation:isolate;box-shadow:0 0 0 6px #fff,0 0 0 8px #f1c95b,0 22px 50px #780a1033}
+.about__media{grid-area:media;position:relative;margin:0;width:100%;aspect-ratio:var(--ar,4/5);border-radius:18px;overflow:hidden;background:#ead6d4;isolation:isolate;box-shadow:0 0 0 4px #fff,0 0 0 6px #f1c95b,0 14px 30px #780a1033}
 .about__media picture,.about__media img,.about__media video{display:block;width:100%;height:100%;object-fit:cover}
-.about__media figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:9px 14px;border-radius:12px;background:#ffffffe6;font-size:13px;font-weight:600;color:var(--red-d);text-align:center;box-shadow:0 4px 14px #00000026}
-@media(min-width:900px){
-  .about .wrap{max-width:1120px}
-  .about__grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:64px}
-  .about__txt{text-align:left}
-  .about__txt .h2{text-align:left}
-  .about__txt p{font-size:18px}
-  .about__list{margin-left:0}
-  .about__list li{font-size:16px}
-  .about__media{max-width:420px}
+@media(max-width:379px){.about__grid{grid-template-columns:minmax(0,1fr) 46%;column-gap:12px}.about__lead{font-size:15px}.about__stats li{gap:8px;padding:10px}.about__stats strong{width:42px;font-size:26px}.about__stats .is-pdf{font-size:17px}.about__stats span{font-size:12.5px}}
+@media(min-width:640px){
+  .about__grid{column-gap:28px;grid-template-columns:minmax(0,1fr) 40%}
+  .about__lead{font-size:19px}
+  .about__stats strong{width:58px;font-size:34px}
+  .about__stats .is-pdf{font-size:22px}
+  .about__stats span{font-size:15px}
+  .about__more p{font-size:16.5px}
+  .about__list li{font-size:15px}
 }
-.about__media--video{max-width:340px}
-@media(min-width:900px){.about__media--video{max-width:360px}}
+@media(min-width:900px){
+  .about .wrap{max-width:1080px}
+  /* linhas "." em cima e embaixo centralizam o texto na altura do vídeo */
+  .about__grid{grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:1fr auto auto auto auto 1fr;grid-template-areas:". media" "head media" "copy media" "more media" "list media" ". media";column-gap:64px}
+  .about__head{text-align:left;margin-bottom:18px}
+  .about__head .h2{text-align:left}
+  .about__lead{font-size:20px;margin-bottom:12px}
+  .about__stats{grid-template-columns:repeat(3,1fr);gap:12px}
+  .about__stats li{flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px}
+  .about__stats strong{width:auto;text-align:left;font-size:40px}
+  .about__stats .is-pdf{font-size:27px;line-height:40px}
+  .about__more{margin-top:20px}
+  .about__more p{font-size:17px;line-height:1.6}
+  .about__list{margin-top:20px;grid-template-columns:1fr 1fr;gap:12px}
+  .about__list li{font-size:16px}
+  .about__media{border-radius:26px;box-shadow:0 0 0 6px #fff,0 0 0 8px #f1c95b,0 22px 50px #780a1033}
+}
 /* Bloco de preço premium: painel creme com fio dourado, selo de economia e divisor ✦ */
 .price{position:relative;margin:18px 0 16px;padding:18px 14px 14px;border-radius:20px;background:linear-gradient(180deg,#fffdf7 0%,#fff3d6 100%);box-shadow:inset 0 0 0 1px #e6c470,inset 0 0 0 4px #fffaf0,inset 0 0 0 5px #f1dca3,0 10px 26px #9a6b0a1f}
 .price::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 60% at 50% 0%,#ffffffb3,transparent 60%);pointer-events:none}
@@ -844,7 +873,38 @@ html:not(.js) .flag,.fl .flag{background-image:url(assets/img/flags.webp);backgr
 html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flags.webp);background-size:2137.037% 288.8889%}
 .f-at{background-position:0% 0}.f-au{background-position:6.25% 0}.f-ca{background-position:12.5% 0}.f-de{background-position:18.75% 0}.f-es{background-position:25% 0}.f-fi{background-position:31.25% 0}.f-fr{background-position:37.5% 0}.f-gb{background-position:43.75% 0}.f-gr{background-position:50% 0}.f-it{background-position:56.25% 0}.f-mx{background-position:62.5% 0}.f-no{background-position:68.75% 0}.f-nz{background-position:75% 0}.f-ph{background-position:81.25% 0}.f-pr{background-position:87.5% 0}.f-se{background-position:93.75% 0}.f-us{background-position:100% 0}
 .r-au{background-position:0% 100%}.r-de{background-position:5.0909% 100%}.r-fi{background-position:10.1818% 100%}.r-fr{background-position:15.2727% 100%}.r-gb{background-position:20.3636% 100%}.r-it{background-position:25.4545% 100%}.r-se{background-position:30.5455% 100%}.r-us{background-position:35.6364% 100%}
-  </style>
+  
+/* ===== PROVAS SOCIAIS EM GRADE (substitui o carrossel de avaliações) ===== */
+.ps{max-width:1100px;margin:34px auto 0;padding:0 16px}
+.ps__head{text-align:center;margin-bottom:22px}
+.ps__head p{color:#6b5557;font-size:15px;max-width:34ch;margin:6px auto 0}
+.ps__grid{display:grid;grid-template-columns:1fr;gap:12px}
+.ps__card{background:#fff;border:1px solid #f0e6d9;border-radius:16px;padding:16px 18px;box-shadow:0 4px 20px #0000000f}
+.ps__card header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.ps__card img{width:48px;height:48px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #f8d7a8}
+.ps__card b{display:block;font-size:15px;color:var(--ink)}
+.ps__stars{color:#e6a817;font-size:15px;letter-spacing:1px}
+.ps__card p{font-size:15px;line-height:1.55;color:#333}
+.ps__foot{text-align:center;color:#5c4a4c;font-size:14px;margin-top:22px}
+.ps__foot span{color:#e6a817;margin-right:4px}
+.ps__more{display:block;margin:14px auto 0;padding:10px 20px;border:1px solid #e8cfc6;border-radius:99px;background:#fff;color:var(--red-d);font-weight:700;font-size:14px;cursor:pointer}
+@media(max-width:639px){.ps:not(.ps--all) .ps__card:nth-child(n+5){display:none}.ps--all .ps__more{display:none}}
+@media(min-width:640px){.ps__more{display:none}}
+@media(min-width:640px){.ps__grid{grid-template-columns:repeat(2,1fr);gap:18px}}
+@media(min-width:1000px){.ps{margin-top:56px}.ps__grid{grid-template-columns:repeat(4,1fr);gap:20px}.ps__card{padding:22px}.ps__head p{font-size:18px}.ps__foot{font-size:16px;margin-top:32px}}
+/* ===== CARROSSEL DE PRINTS DAS AVALIAÇÕES (rola sozinho, para ao passar o mouse; parado se a pessoa pede menos movimento) ===== */
+.pr{margin:28px -16px 0}
+.pr__title{text-align:center;font-family:var(--display);font-weight:600;font-size:16px;color:var(--red-d);margin:0 16px 12px}
+.pr__viewport{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.pr__track{display:flex;flex:none;gap:14px;padding:6px 7px 14px;animation:pr-roll 48s linear infinite;animation-play-state:paused}
+.pr.is-live .pr__track{animation-play-state:running}
+@media(hover:hover) and (pointer:fine){.pr__viewport:hover .pr__track{animation-play-state:paused}}
+@keyframes pr-roll{to{transform:translateX(-100%)}}
+.pr__card{flex:none;width:300px;margin:0;padding:10px 12px;background:#fff;border-radius:14px;box-shadow:0 0 0 1px #f0e6d9,0 6px 18px #780a1014;display:flex;align-items:center}
+.pr__card img{width:100%;height:auto}
+@media(min-width:900px){.pr{margin:40px 0 0}.pr__title{font-size:19px}.pr__card{width:380px;padding:12px 16px}.pr__track{gap:18px;padding:6px 9px 16px}}
+@media(prefers-reduced-motion:reduce){.pr__track{animation:none}.pr__track[aria-hidden]{display:none}.pr__viewport{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=4732558400397413&amp;ev=PageView&amp;noscript=1"><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2696902680759953&amp;ev=PageView&amp;noscript=1"></noscript>
@@ -1038,25 +1098,35 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
     </div>
   </section>
 
-  <!-- 5b. O QUE É (texto à esquerda, vídeo curto à direita; no celular o vídeo fica embaixo do texto).
-       Vídeo: assets/video/receitas.mp4 (22 s, sem som, 3 MB). Só baixa quando a pessoa chega perto e pausa quando sai da tela. -->
+  <!-- 5b. O QUE É: texto à esquerda, vídeo curto à direita, também no celular.
+       Celular: título em cima; frase curta + 3 cartões de números (100 / 17 / PDF) ao lado do vídeo; texto, cartão "Imagine…" e a lista embaixo, na largura toda.
+       Computador: tudo à esquerda, vídeo à direita, centralizados.
+       Vídeo: assets/video/receitas-v2.mp4 (62 s, 720x1280, sem som, 6 MB; original: VIDEONOVOOQUEVOCERECEBE.mp4). Só baixa quando a pessoa chega perto e pausa quando sai da tela. -->
   <section class="about">
     <div class="wrap">
       <div class="about__grid">
-        <div class="about__txt">
+        <div class="about__head">
           <span class="eyebrow" data-reveal>O QUE É</span>
           <h2 class="h2 h2--dark" data-reveal>O que é o <b>100&nbsp;Delícias Natalinas pelo Mundo?</b></h2>
-          <p data-reveal>É um Passaporte Gastronômico digital (PDF para ler no celular ou imprimir) com <mark class="mk mk--gold">100 pratos de Natal de 17 países</mark>, todos adaptados para ingredientes que você encontra no supermercado aqui do Brasil.</p>
-          <p data-reveal>Foi pensado para quem quer sair do cardápio de todo ano, sem precisar de experiência na cozinha nem de ingrediente importado.</p>
-          <p data-reveal>Imagine servir um <b>Stollen alemão</b>, um <b>Struffoli italiano</b> e uma <b>pavlova australiana</b> na mesma ceia, e ainda contar a história de cada prato enquanto todo mundo prova.</p>
-          <ul class="about__list" data-reveal>
-            <li><span>✓</span>Chega no seu e-mail logo após a compra</li>
-            <li><span>✓</span>Use no celular, no computador ou impresso</li>
-            <li><span>✓</span>Medidas em xícaras e gramas, passo a passo simples</li>
+        </div>
+        <div class="about__copy">
+          <p class="about__lead" data-reveal>Um <b>Passaporte Gastronômico</b> digital com:</p>
+          <ul class="about__stats" data-reveal>
+            <li><strong>100</strong><span>pratos de Natal</span></li>
+            <li><strong>17</strong><span>países na sua mesa</span></li>
+            <li><strong class="is-pdf">PDF</strong><span>no celular ou impresso</span></li>
           </ul>
         </div>
+        <div class="about__more">
+          <p data-reveal>Todas as receitas foram adaptadas para ingredientes do <b>supermercado brasileiro</b>: você sai do cardápio de todo ano sem precisar de experiência na cozinha nem de ingrediente importado.</p>
+          <p class="about__imagine" data-reveal>Imagine servir um <span class="nw"><i class="flag f-de" aria-hidden="true"></i><b>Stollen alemão</b></span>, um <span class="nw"><i class="flag f-it" aria-hidden="true"></i><b>Struffoli italiano</b></span> e uma <span class="nw"><i class="flag f-au" aria-hidden="true"></i><b>pavlova australiana</b></span> na mesma ceia, e ainda contar a história de cada prato enquanto todo mundo prova.</p>
+        </div>
+        <ul class="about__list" data-reveal>
+          <li><span>✓</span>Chega no seu e-mail logo após a compra</li>
+          <li><span>✓</span>Medidas em xícaras e gramas, passo a passo simples</li>
+        </ul>
         <figure class="about__media about__media--video" data-reveal style="--ar:9/16">
-          <video data-src="assets/video/receitas.mp4" data-poster="assets/img/receitas-poster.webp" muted loop playsinline preload="none" disablepictureinpicture width="1080" height="1920" aria-label="Vídeo mostrando o Cardápio Mundial 100 Delícias Natalinas pelo Mundo e os bônus por dentro: receitas da França, Itália e Austrália, no papel e no celular"></video>
+          <video data-src="assets/video/receitas-v2.mp4" data-poster="assets/img/receitas-v2-poster.webp" muted loop playsinline preload="none" disablepictureinpicture width="720" height="1280" aria-label="Vídeo mostrando receitas do 100 Delícias Natalinas pelo Mundo: Tronco de Natal da França, Estrelas Folhadas da Finlândia, Biscoitos de Mel da Grécia, Rabanadas do Brasil e as páginas do PDF com passo a passo"></video>
         </figure>
       </div>
     </div>
@@ -1169,44 +1239,76 @@ html:not(.js) .vcard__flag,.fl .vcard__flag{background-image:url(assets/img/flag
         </figure>
     </div>
     <p class="clientes__hint" aria-hidden="true">arraste para o lado →</p>
-    <!-- FEEDBACKS: avaliações reais da loja (prints originais em _backup-pagina/clientes-originais/avaliacao-*.png), texto copiado como as clientes escreveram -->
-    <div class="reviews" data-live data-reveal>
-      <p class="reviews__title"><span class="rv__stars" aria-hidden="true">★★★★★</span> O que as clientes estão dizendo</p>
-      <div class="reviews__track" tabindex="0" role="region" aria-label="Avaliações de clientes (arraste para o lado)">
-        <article class="rv">
-          <header><img src="assets/img/clientes/av-luciana.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Luciana</b><span class="rv__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
-          <p>Achei q ia precisar de ingredientes caros mas gostei das opções de substituição.</p>
+    <!-- PROVAS SOCIAIS (visual em grade): avaliações reais da loja (prints originais em _backup-pagina/clientes-originais/avaliacao-*.png),
+         texto copiado como as clientes escreveram, com as fotos de perfil delas. Não trocar por fotos de banco de imagem nem editar o texto. -->
+    <div class="ps">
+      <div class="ps__head" data-reveal>
+        <h2 class="h2 h2--dark">O que as clientes estão dizendo</h2>
+        <p>Avaliações reais de quem já está preparando um Natal diferente este ano</p>
+      </div>
+      <div class="ps__grid">
+        <article class="ps__card" data-reveal>
+          <header><img src="assets/img/clientes/av-luciana.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Luciana</b><span class="ps__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
+          <p>“Achei q ia precisar de ingredientes caros mas gostei das opções de substituição.”</p>
         </article>
-        <article class="rv">
-          <header><img src="assets/img/clientes/av-sandra.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Sandra</b><span class="rv__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
-          <p>Gostei s viu achei bem explicado e não sou muito boa na cozinha rsrs</p>
+        <article class="ps__card" data-reveal>
+          <header><img src="assets/img/clientes/av-sandra.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Sandra</b><span class="ps__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
+          <p>“Gostei s viu achei bem explicado e não sou muito boa na cozinha rsrs”</p>
         </article>
-        <article class="rv">
-          <header><img src="assets/img/clientes/av-patricia.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Patrícia</b><span class="rv__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
-          <p>Gostei da ideia de imprimir as receitas bem mais pratico pra acompanhar.</p>
+        <article class="ps__card" data-reveal>
+          <header><img src="assets/img/clientes/av-renata.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Renata</b><span class="ps__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
+          <p>“Minha filha ficou doida pra fazer aquelas estrelinhas de geleia comigo kkk”</p>
         </article>
-        <article class="rv">
-          <header><img src="assets/img/clientes/av-adriana.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Adriana</b><span class="rv__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
-          <p>Faço doces por encomenda e tava procurando umas coisas diferentes pro natal.</p>
+        <article class="ps__card" data-reveal>
+          <header><img src="assets/img/clientes/av-adriana.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Adriana</b><span class="ps__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
+          <p>“Faço doces por encomenda e tava procurando umas coisas diferentes pro natal.”</p>
         </article>
-        <article class="rv">
-          <header><img src="assets/img/clientes/av-renata.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Renata</b><span class="rv__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
-          <p>Minha filha ficou doida pra fazer aquelas estrelinhas de geleia comigo kkk</p>
+        <article class="ps__card" data-reveal>
+          <header><img src="assets/img/clientes/av-claudia.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Cláudia</b><span class="ps__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
+          <p>“Gostei das medidas em xicaras e colheres facilita demais.”</p>
         </article>
-        <article class="rv">
-          <header><img src="assets/img/clientes/av-claudia.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Cláudia</b><span class="rv__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
-          <p>Gostei das medidas em xicaras e colheres facilita demais.</p>
+        <article class="ps__card" data-reveal>
+          <header><img src="assets/img/clientes/av-simone.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Simone</b><span class="ps__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
+          <p>“Aqui em casa somos em 6 e todo ano é a mesma coisa. Já escolhi umas receitas diferentes.”</p>
         </article>
-        <article class="rv">
-          <header><img src="assets/img/clientes/av-simone.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Simone</b><span class="rv__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
-          <p>Aqui em casa somos em 6 e todo ano é a mesma coisa. Já escolhi umas receitas diferentes.</p>
+        <article class="ps__card" data-reveal>
+          <header><img src="assets/img/clientes/av-patricia.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Patrícia</b><span class="ps__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
+          <p>“Gostei da ideia de imprimir as receitas bem mais pratico pra acompanhar.”</p>
         </article>
-        <article class="rv">
-          <header><img src="assets/img/clientes/av-rosangela.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Rosângela</b><span class="rv__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
-          <p>Tenho uma lanchonete pequena gostei das ideias pro cardapio de natal.</p>
+        <article class="ps__card" data-reveal>
+          <header><img src="assets/img/clientes/av-rosangela.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Rosângela</b><span class="ps__stars" role="img" aria-label="5 estrelas">★★★★★</span></div></header>
+          <p>“Tenho uma lanchonete pequena gostei das ideias pro cardapio de natal.”</p>
         </article>
       </div>
-      <div class="reviews__dots" aria-hidden="true"><button type="button" aria-label="Avaliação 1"></button><button type="button" aria-label="Avaliação 2"></button><button type="button" aria-label="Avaliação 3"></button><button type="button" aria-label="Avaliação 4"></button><button type="button" aria-label="Avaliação 5"></button><button type="button" aria-label="Avaliação 6"></button><button type="button" aria-label="Avaliação 7"></button><button type="button" aria-label="Avaliação 8"></button></div>
+      <button class="ps__more" type="button" onclick="this.parentNode.classList.add('ps--all')">Ver mais avaliações ↓</button>
+      <p class="ps__foot" data-reveal><span aria-hidden="true">★★★★★</span> Mais de <b>1.937 avaliações</b> na loja</p>
+      <!-- PRINTS DAS AVALIAÇÕES: imagens originais da loja (cópias de _backup-pagina/clientes-originais/avaliacao-*.png), sem edição.
+           A 2ª metade repete a 1ª (escondida dos leitores de tela) para a faixa rodar sem emenda. Só anda quando está na tela. -->
+      <div class="pr" data-live data-reveal>
+        <p class="pr__title">📸 Prints das avaliações na loja</p>
+        <div class="pr__viewport">
+          <div class="pr__track">
+          <figure class="pr__card"><img src="assets/img/prints/avaliacao-luciana.png" width="506" height="117" alt="Print da avaliação de Luciana, 5 estrelas" loading="lazy" decoding="async"></figure>
+          <figure class="pr__card"><img src="assets/img/prints/avaliacao-sandra.png" width="507" height="126" alt="Print da avaliação de Sandra, 5 estrelas" loading="lazy" decoding="async"></figure>
+          <figure class="pr__card"><img src="assets/img/prints/avaliacao-renata.png" width="515" height="121" alt="Print da avaliação de Renata, 5 estrelas" loading="lazy" decoding="async"></figure>
+          <figure class="pr__card"><img src="assets/img/prints/avaliacao-adriana.png" width="539" height="117" alt="Print da avaliação de Adriana, 5 estrelas" loading="lazy" decoding="async"></figure>
+          <figure class="pr__card"><img src="assets/img/prints/avaliacao-claudia.png" width="517" height="117" alt="Print da avaliação de Cláudia, 5 estrelas" loading="lazy" decoding="async"></figure>
+          <figure class="pr__card"><img src="assets/img/prints/avaliacao-simone.png" width="525" height="120" alt="Print da avaliação de Simone, 5 estrelas" loading="lazy" decoding="async"></figure>
+          <figure class="pr__card"><img src="assets/img/prints/avaliacao-patricia.png" width="532" height="135" alt="Print da avaliação de Patrícia, 5 estrelas" loading="lazy" decoding="async"></figure>
+          <figure class="pr__card"><img src="assets/img/prints/avaliacao-rosangela.png" width="527" height="127" alt="Print da avaliação de Rosângela, 5 estrelas" loading="lazy" decoding="async"></figure>
+          </div>
+          <div class="pr__track" aria-hidden="true">
+          <figure class="pr__card"><img src="assets/img/prints/avaliacao-luciana.png" width="506" height="117" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="pr__card"><img src="assets/img/prints/avaliacao-sandra.png" width="507" height="126" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="pr__card"><img src="assets/img/prints/avaliacao-renata.png" width="515" height="121" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="pr__card"><img src="assets/img/prints/avaliacao-adriana.png" width="539" height="117" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="pr__card"><img src="assets/img/prints/avaliacao-claudia.png" width="517" height="117" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="pr__card"><img src="assets/img/prints/avaliacao-simone.png" width="525" height="120" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="pr__card"><img src="assets/img/prints/avaliacao-patricia.png" width="532" height="135" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="pr__card"><img src="assets/img/prints/avaliacao-rosangela.png" width="527" height="127" alt="" loading="lazy" decoding="async"></figure>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
